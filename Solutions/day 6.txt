@@ -1,0 +1,388 @@
+Day 6: DATA CLEANING & DATE HANDLING (Oracle/ANSI SQL)
+------------------------------------------------------
+
+1. List all employees whose commission is missing and show their salary using a safe fallback for missing commission values.
+
+SELECT first_name, last_name, salary, COALESCE(commission_pct, 0) AS safe_commission
+FROM hr.employees
+WHERE commission_pct IS NULL;
+
+2. Count employees per department, including those with no department assigned.
+
+SELECT department_id, COUNT(*) AS emp_count
+FROM hr.employees
+GROUP BY department_id;
+
+3. Find employees hired in the current year, ensuring NULL hire dates do not break the filter.
+
+SELECT * FROM hr.employees
+WHERE hire_date IS NOT NULL 
+  AND EXTRACT(YEAR FROM hire_date) = EXTRACT(YEAR FROM SYSDATE);
+
+4. Show departments where the manager is missing, ordered by department name.
+
+SELECT department_name
+FROM hr.departments
+WHERE manager_id IS NULL
+ORDER BY department_name;
+
+5. Count how many employees have no manager assigned.
+
+SELECT COUNT(*) AS no_manager_count
+FROM hr.employees
+WHERE manager_id IS NULL;
+
+6. List employees with NULL department or NULL job assignment.
+
+SELECT first_name, last_name, department_id, job_id
+FROM hr.employees
+WHERE department_id IS NULL 
+   OR job_id IS NULL;
+
+7. Show average salary per department, treating missing salaries safely.
+
+SELECT department_id, AVG(COALESCE(salary, 0)) AS avg_salary
+FROM hr.employees
+GROUP BY department_id;
+
+8. Find employees hired between two calendar years using year extraction, ignoring NULL hire dates.
+
+SELECT * FROM hr.employees
+WHERE hire_date IS NOT NULL 
+  AND EXTRACT(YEAR FROM hire_date) BETWEEN 2005 AND 2007;
+
+9. Count employees per job where commission is NULL.
+
+SELECT job_id, COUNT(*) AS count_no_comm
+FROM hr.employees
+WHERE commission_pct IS NULL
+GROUP BY job_id;
+
+10. List locations where state or province information is missing.
+
+SELECT * FROM hr.locations
+WHERE state_province IS NULL;
+
+11. Show employees whose hire date month equals the current month.
+
+SELECT first_name, hire_date
+FROM hr.employees
+WHERE EXTRACT(MONTH FROM hire_date) = EXTRACT(MONTH FROM SYSDATE);
+
+12. Count employees hired in each year, excluding invalid or missing hire dates.
+
+SELECT EXTRACT(YEAR FROM hire_date) AS hire_year, COUNT(*) 
+FROM hr.employees
+WHERE hire_date IS NOT NULL
+GROUP BY EXTRACT(YEAR FROM hire_date)
+ORDER BY hire_year;
+
+13. List employees ordered by hire date, placing NULL hire dates last using filtering logic.
+
+SELECT first_name, hire_date
+FROM hr.employees
+ORDER BY hire_date NULLS LAST;
+
+14. Find departments with zero employees due to missing department assignments.
+
+/* Departments that exist but have no employees linked to them */
+SELECT d.department_name
+FROM hr.departments d
+LEFT JOIN hr.employees e 
+  ON d.department_id = e.department_id
+WHERE e.employee_id IS NULL;
+
+15. Count how many employees have both NULL commission and NULL manager.
+
+SELECT COUNT(*) 
+FROM hr.employees
+WHERE commission_pct IS NULL 
+  AND manager_id IS NULL;
+
+16. Count employees hired per month for the current year.
+
+SELECT EXTRACT(MONTH FROM hire_date) AS hire_month, COUNT(*)
+FROM hr.employees
+WHERE EXTRACT(YEAR FROM hire_date) = EXTRACT(YEAR FROM SYSDATE)
+GROUP BY EXTRACT(MONTH FROM hire_date);
+
+17. Show average salary by hire year.
+
+SELECT EXTRACT(YEAR FROM hire_date) AS hire_year, AVG(salary)
+FROM hr.employees
+WHERE hire_date IS NOT NULL
+GROUP BY EXTRACT(YEAR FROM hire_date);
+
+18. Find departments where the earliest hire date is after a given year.
+
+SELECT department_id
+FROM hr.employees
+WHERE hire_date IS NOT NULL
+GROUP BY department_id
+HAVING MIN(hire_date) > TO_DATE('2005-01-01', 'YYYY-MM-DD');
+
+19. Count employees hired in the last 5 years using date arithmetic.
+
+SELECT COUNT(*) 
+FROM hr.employees
+WHERE hire_date >= ADD_MONTHS(SYSDATE, -60);
+
+20. Show number of hires per quarter using date truncation.
+
+SELECT TO_CHAR(hire_date, 'YYYY-Q') AS quarter, COUNT(*)
+FROM hr.employees
+WHERE hire_date IS NOT NULL
+GROUP BY TO_CHAR(hire_date, 'YYYY-Q');
+
+21. Find jobs where the average employee tenure exceeds a given number of years.
+
+/* Tenure = (Current Date - Hire Date) / 365 */
+SELECT job_id
+FROM hr.employees
+WHERE hire_date IS NOT NULL
+GROUP BY job_id
+HAVING AVG((SYSDATE - hire_date) / 365) > 5;
+
+22. Count employees whose hire date is older than their earliest job history start date.
+
+/* This checks if they had history before their current hire date record */
+SELECT COUNT(*) 
+FROM hr.employees e
+JOIN hr.job_history jh 
+  ON e.employee_id = jh.employee_id
+WHERE e.hire_date > jh.start_date;
+
+23. Show departments with employees hired in multiple different years.
+
+SELECT department_id
+FROM hr.employees
+GROUP BY department_id
+HAVING COUNT(DISTINCT EXTRACT(YEAR FROM hire_date)) > 1;
+
+24. Find the maximum and minimum hire dates per department.
+
+SELECT department_id, MIN(hire_date), MAX(hire_date)
+FROM hr.employees
+GROUP BY department_id;
+
+25. Count employees per department hired in the same month across different years.
+
+SELECT department_id, EXTRACT(MONTH FROM hire_date) AS hire_month, COUNT(*)
+FROM hr.employees
+GROUP BY department_id, EXTRACT(MONTH FROM hire_date);
+
+26. Show employees whose age in the company exceeds the department average.
+
+SELECT first_name, (SYSDATE - hire_date) / 365 AS years_worked
+FROM hr.employees e
+WHERE (SYSDATE - hire_date) > (
+    SELECT AVG(SYSDATE - hire_date) 
+    FROM hr.employees s 
+    WHERE s.department_id = e.department_id
+);
+
+27. Count job history records that have NULL end dates per job.
+
+SELECT job_id, COUNT(*) 
+FROM hr.job_history
+WHERE end_date IS NULL
+GROUP BY job_id;
+
+28. Find employees who changed jobs within the same calendar year.
+
+SELECT e.first_name, e.last_name
+FROM hr.employees e
+JOIN hr.job_history jh 
+  ON e.employee_id = jh.employee_id
+WHERE EXTRACT(YEAR FROM jh.start_date) = EXTRACT(YEAR FROM jh.end_date);
+
+29. Show departments where the average tenure is below the company average.
+
+SELECT department_id
+FROM hr.employees
+GROUP BY department_id
+HAVING AVG(SYSDATE - hire_date) < (SELECT AVG(SYSDATE - hire_date) FROM hr.employees);
+
+30. Count employees hired before the company’s overall average hire date.
+
+SELECT COUNT(*) 
+FROM hr.employees
+WHERE hire_date < (SELECT AVG(hire_date) FROM hr.employees); 
+/* Note: AVG(date) works in Oracle */
+
+31. Find years where hiring volume was below the overall yearly average.
+
+SELECT EXTRACT(YEAR FROM hire_date)
+FROM hr.employees
+GROUP BY EXTRACT(YEAR FROM hire_date)
+HAVING COUNT(*) < (
+    SELECT COUNT(*) / COUNT(DISTINCT EXTRACT(YEAR FROM hire_date)) 
+    FROM hr.employees
+);
+
+32. Show employees whose hire year matches any year in job history start dates.
+
+SELECT e.first_name
+FROM hr.employees e
+WHERE EXISTS (
+    SELECT 1 
+    FROM hr.job_history jh 
+    WHERE jh.employee_id = e.employee_id 
+      AND EXTRACT(YEAR FROM jh.start_date) = EXTRACT(YEAR FROM e.hire_date)
+);
+
+33. Count employees per department hired in the first half of the year.
+
+SELECT department_id, COUNT(*) 
+FROM hr.employees
+WHERE EXTRACT(MONTH FROM hire_date) <= 6
+GROUP BY department_id;
+
+34. Find departments where all employees were hired after a specific year.
+
+SELECT department_id
+FROM hr.employees
+GROUP BY department_id
+HAVING MIN(hire_date) > TO_DATE('2005-12-31', 'YYYY-MM-DD');
+
+35. Show monthly hire counts ordered from highest to lowest.
+
+SELECT EXTRACT(MONTH FROM hire_date) AS month, COUNT(*) AS count
+FROM hr.employees
+GROUP BY EXTRACT(MONTH FROM hire_date)
+ORDER BY count DESC;
+
+36. Find employees whose hire date is NULL but have job history records.
+
+SELECT e.first_name
+FROM hr.employees e
+JOIN hr.job_history jh 
+  ON e.employee_id = jh.employee_id
+WHERE e.hire_date IS NULL;
+
+37. Count employees whose total time in job history exceeds their time since hire.
+
+/* Complex logic assuming summing gaps in history vs current tenure */
+SELECT COUNT(*)
+FROM hr.employees e
+JOIN (
+    SELECT employee_id, SUM(end_date - start_date) AS history_days 
+    FROM hr.job_history 
+    GROUP BY employee_id
+) jh 
+  ON e.employee_id = jh.employee_id
+WHERE jh.history_days > (SYSDATE - e.hire_date);
+
+38. Show departments where NULL hire dates cause undercounting if not handled correctly.
+
+/* Identifying depts with NULL hire_dates */
+SELECT department_id
+FROM hr.employees
+WHERE hire_date IS NULL
+GROUP BY department_id;
+
+39. Find employees hired on the same date as at least one other employee.
+
+SELECT first_name, hire_date
+FROM hr.employees
+WHERE hire_date IN (
+    SELECT hire_date 
+    FROM hr.employees 
+    WHERE hire_date IS NOT NULL
+    GROUP BY hire_date 
+    HAVING COUNT(*) > 1
+);
+
+40. Count employees per year where missing hire dates would distort totals if not filtered.
+
+SELECT EXTRACT(YEAR FROM hire_date), COUNT(*)
+FROM hr.employees
+WHERE hire_date IS NOT NULL
+GROUP BY EXTRACT(YEAR FROM hire_date);
+
+41. Find jobs where all associated employees have NULL commission values.
+
+SELECT job_id
+FROM hr.employees
+GROUP BY job_id
+HAVING COUNT(commission_pct) = 0;
+
+42. Show departments where the latest hire date is earlier than the earliest job history start date.
+
+/* Likely impossible in real data, but checks logic */
+SELECT e.department_id
+FROM hr.employees e
+JOIN hr.job_history jh 
+  ON e.employee_id = jh.employee_id
+GROUP BY e.department_id
+HAVING MAX(e.hire_date) < MIN(jh.start_date);
+
+43. Count employees whose hire month equals the most common hire month.
+
+SELECT COUNT(*) 
+FROM hr.employees
+WHERE EXTRACT(MONTH FROM hire_date) = (
+    SELECT EXTRACT(MONTH FROM hire_date)
+    FROM hr.employees
+    GROUP BY EXTRACT(MONTH FROM hire_date)
+    ORDER BY COUNT(*) DESC
+    FETCH FIRST 1 ROWS ONLY
+);
+
+44. Find years where NULL hire dates would incorrectly inflate averages if included.
+
+/* Conceptual query: Identifying years with NULLs if we were grouping by year */
+SELECT 'Unknown Year' AS year, COUNT(*) 
+FROM hr.employees 
+WHERE hire_date IS NULL;
+
+45. Show employees whose tenure calculation breaks unless NULL end dates are handled safely.
+
+/* Checking job history for null end_dates */
+SELECT * FROM hr.job_history
+WHERE end_date IS NULL;
+
+46. Count departments with mixed NULL and non-NULL manager assignments.
+
+SELECT department_id
+FROM hr.employees
+GROUP BY department_id
+HAVING COUNT(manager_id) > 0 
+   AND COUNT(*) > COUNT(manager_id);
+
+47. Find employees whose job history spans multiple years but hire date is missing.
+
+SELECT e.first_name
+FROM hr.employees e
+JOIN hr.job_history jh 
+  ON e.employee_id = jh.employee_id
+WHERE e.hire_date IS NULL 
+  AND (EXTRACT(YEAR FROM jh.end_date) - EXTRACT(YEAR FROM jh.start_date)) >= 1;
+
+48. Show years where hiring appears zero due to careless date filtering.
+
+/* Finding years between min and max hire date that have 0 hires */
+/* Requires a Calendar table usually, simplified here to just showing valid years */
+SELECT DISTINCT EXTRACT(YEAR FROM hire_date)
+FROM hr.employees
+WHERE hire_date IS NOT NULL
+ORDER BY 1;
+
+49. Count employees whose tenure is above average when NULL dates are excluded correctly.
+
+SELECT COUNT(*)
+FROM hr.employees
+WHERE hire_date IS NOT NULL 
+  AND (SYSDATE - hire_date) > (
+      SELECT AVG(SYSDATE - hire_date) 
+      FROM hr.employees 
+      WHERE hire_date IS NOT NULL
+  );
+
+50. Find departments where incorrect NULL handling would change the reported earliest hire date.
+
+/* Departments where MIN(hire_date) is valid but there are NULLs present */
+SELECT department_id
+FROM hr.employees
+GROUP BY department_id
+HAVING COUNT(*) > COUNT(hire_date);

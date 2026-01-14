@@ -1,0 +1,200 @@
+Day 4: JOINS & MULTI-TABLE LOGIC (Vertical Formatting)
+------------------------------------------------------
+
+1. List all employees with their department names, including employees without a department.
+
+
+
+2. Show all departments along with their manager’s full name, including departments with no manager assigned.
+
+
+
+3. Retrieve all employees and their job titles, excluding employees whose job is not assigned.
+
+
+
+4. List all jobs along with the count of employees holding each job, including jobs with zero employees.
+
+
+
+5. Display all employees with their manager’s first and last names, including employees without a manager.
+
+
+
+6. Show every employee’s first name, last name, and department location city, including employees without a department.
+
+
+
+7. List all departments and the sum of salaries of employees in each, including departments without employees.
+
+
+
+8. Retrieve employees along with their job’s maximum salary, including employees without a job assigned.
+
+
+
+9. Show all employees along with the name of the country where their department is located, including employees whose department location is missing.
+
+
+
+10. Display all employees and their department managers’ names, ensuring employees without a department still appear.
+
+
+
+11. List all employees with the start and end dates of their last job in the job history table.
+
+
+
+12. Retrieve all departments with the number of employees whose salary exceeds 5000, including empty departments.
+
+
+
+13. Show employees with their current job and the department name, filtering only for departments in a specific city.
+
+
+
+14. List all job titles and the average salary of employees holding them, including job titles without employees.
+
+
+
+15. Display all employees and the name of the region where their department is located, even if the department has no location.
+
+
+
+16. Retrieve employees, their job titles, and the department name, only for departments managed by someone.
+
+
+
+17. Show all employees and their manager’s country, including employees without a manager.
+
+
+
+18. List all departments and the total commission of employees, including departments with no employees.
+
+
+
+19. Display employees along with their job history’s start and end dates, including employees with no history.
+
+
+
+20. Retrieve employees with department city and country name, only if the department has a location assigned.
+
+
+
+21. Show all employees and the maximum salary of their job category, including employees without a job.
+
+
+
+22. List employees and the count of previous jobs they held in job history, including employees with no history.
+
+
+
+23. Retrieve all departments with the number of employees earning above average salary, including empty departments.
+
+
+
+24. Show all employees along with the name of their manager’s manager, including employees without a manager.
+
+
+
+25. Display all employees with department and location city, filtering only for employees hired after 2010.
+
+
+
+26. List all jobs and the total salary of employees assigned to them, including jobs without employees.
+
+
+
+27. Retrieve employees and their job’s minimum salary, including employees without a job.
+
+
+
+28. Show departments along with the sum of salaries of employees hired after 2015, including departments with no such employees.
+
+
+
+29. Display all employees with the name of the region of their department, only for regions in North America.
+
+
+
+30. List all employees along with the name of the country of their department manager, including employees without managers.
+
+
+
+31. Retrieve employees, their job, and department, only if their job history shows a prior department different from current.
+
+
+
+32. Show all departments with average salary of employees, including departments with no employees.
+
+
+
+33. Display employees with their manager’s name and job title, including employees without managers.
+
+
+
+34. List all employees and the number of jobs they held historically, including employees with no history.
+
+
+
+35. Retrieve all employees, their department, and country, filtering only departments located in a city starting with ‘S’.
+
+
+
+36. Display all employees and their job title, excluding employees whose job title is NULL but without removing them from the output.
+
+
+
+37. List all departments and the sum of salaries of employees, ensuring departments with zero employees appear.
+
+
+
+38. Show employees along with department manager name, including employees in departments with no manager.
+
+
+
+39. Retrieve all employees, their job, and department, avoiding row multiplication if multiple jobs exist in history.
+
+
+
+40. Display employees with department city, ensuring employees without a department still appear.
+
+
+
+41. List all employees and their country, including employees whose department has no location assigned.
+
+
+
+42. Retrieve employees and their manager’s first and last name, only filtering for managers from the same department.
+
+
+
+43. Show departments and count of employees with salary above 4000, including departments with no employees meeting the condition.
+
+
+
+44. Display employees with job title and department name, ensuring filtering on department happens in the correct JOIN.
+
+
+
+45. List employees, their job, and department, avoiding duplicates caused by multiple managers in departments.
+
+
+
+46. Retrieve employees and the number of previous jobs held, including employees with no job history.
+
+
+
+47. Show employees with department name and region, only including regions with more than one department.
+
+
+
+48. Display employees with their manager’s manager, ensuring NULLs for employees without multi-level managers.
+
+
+
+49. List all jobs and total salary, including jobs with no employees assigned.
+
+
+
+50. Retrieve employees with their department, location, and region, ensuring employees without departments or locations still appear.

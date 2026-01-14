@@ -1,0 +1,472 @@
+Day 4: JOINS & MULTI-TABLE LOGIC (Vertical Formatting)
+------------------------------------------------------
+
+1. List all employees with their department names, including employees without a department.
+
+SELECT e.first_name, e.last_name, d.department_name
+FROM hr.employees e
+LEFT JOIN hr.departments d 
+  ON e.department_id = d.department_id;
+
+2. Show all departments along with their manager’s full name, including departments with no manager assigned.
+
+SELECT d.department_name, m.first_name, m.last_name
+FROM hr.departments d
+LEFT JOIN hr.employees m 
+  ON d.manager_id = m.employee_id;
+
+3. Retrieve all employees and their job titles, excluding employees whose job is not assigned.
+
+SELECT e.first_name, e.last_name, j.job_title
+FROM hr.employees e
+JOIN hr.jobs j 
+  ON e.job_id = j.job_id;
+
+4. List all jobs along with the count of employees holding each job, including jobs with zero employees.
+
+SELECT j.job_title, COUNT(e.employee_id) AS employee_count
+FROM hr.jobs j
+LEFT JOIN hr.employees e 
+  ON j.job_id = e.job_id
+GROUP BY j.job_title;
+
+5. Display all employees with their manager’s first and last names, including employees without a manager.
+
+SELECT e.first_name AS emp_name, m.first_name AS mgr_name, m.last_name AS mgr_lastname
+FROM hr.employees e
+LEFT JOIN hr.employees m 
+  ON e.manager_id = m.employee_id;
+
+6. Show every employee’s first name, last name, and department location city, including employees without a department.
+
+SELECT e.first_name, e.last_name, l.city
+FROM hr.employees e
+LEFT JOIN hr.departments d 
+  ON e.department_id = d.department_id
+LEFT JOIN hr.locations l 
+  ON d.location_id = l.location_id;
+
+7. List all departments and the sum of salaries of employees in each, including departments without employees.
+
+SELECT d.department_name, COALESCE(SUM(e.salary), 0) AS total_salary
+FROM hr.departments d
+LEFT JOIN hr.employees e 
+  ON d.department_id = e.department_id
+GROUP BY d.department_name;
+
+8. Retrieve employees along with their job’s maximum salary, including employees without a job assigned.
+
+SELECT e.first_name, e.last_name, j.max_salary
+FROM hr.employees e
+LEFT JOIN hr.jobs j 
+  ON e.job_id = j.job_id;
+
+9. Show all employees along with the name of the country where their department is located, including employees whose department location is missing.
+
+SELECT e.first_name, c.country_name
+FROM hr.employees e
+LEFT JOIN hr.departments d 
+  ON e.department_id = d.department_id
+LEFT JOIN hr.locations l 
+  ON d.location_id = l.location_id
+LEFT JOIN hr.countries c 
+  ON l.country_id = c.country_id;
+
+10. Display all employees and their department managers’ names, ensuring employees without a department still appear.
+
+SELECT e.first_name AS employee, m.first_name AS dept_manager
+FROM hr.employees e
+LEFT JOIN hr.departments d 
+  ON e.department_id = d.department_id
+LEFT JOIN hr.employees m 
+  ON d.manager_id = m.employee_id;
+
+11. List all employees with the start and end dates of their last job in the job history table.
+
+SELECT e.first_name, e.last_name, jh.start_date, jh.end_date
+FROM hr.employees e
+JOIN hr.job_history jh 
+  ON e.employee_id = jh.employee_id;
+
+12. Retrieve all departments with the number of employees whose salary exceeds 5000, including empty departments.
+
+SELECT d.department_name, COUNT(e.employee_id) AS count_high_earners
+FROM hr.departments d
+LEFT JOIN hr.employees e 
+  ON d.department_id = e.department_id 
+  AND e.salary > 5000
+GROUP BY d.department_name;
+
+13. Show employees with their current job and the department name, filtering only for departments in a specific city.
+
+SELECT e.first_name, j.job_title, d.department_name
+FROM hr.employees e
+JOIN hr.jobs j 
+  ON e.job_id = j.job_id
+JOIN hr.departments d 
+  ON e.department_id = d.department_id
+JOIN hr.locations l 
+  ON d.location_id = l.location_id
+WHERE l.city = 'Seattle';
+
+14. List all job titles and the average salary of employees holding them, including job titles without employees.
+
+SELECT j.job_title, ROUND(AVG(e.salary), 2) AS avg_salary
+FROM hr.jobs j
+LEFT JOIN hr.employees e 
+  ON j.job_id = e.job_id
+GROUP BY j.job_title;
+
+15. Display all employees and the name of the region where their department is located, even if the department has no location.
+
+SELECT e.first_name, r.region_name
+FROM hr.employees e
+LEFT JOIN hr.departments d 
+  ON e.department_id = d.department_id
+LEFT JOIN hr.locations l 
+  ON d.location_id = l.location_id
+LEFT JOIN hr.countries c 
+  ON l.country_id = c.country_id
+LEFT JOIN hr.regions r 
+  ON c.region_id = r.region_id;
+
+16. Retrieve employees, their job titles, and the department name, only for departments managed by someone.
+
+SELECT e.first_name, j.job_title, d.department_name
+FROM hr.employees e
+JOIN hr.jobs j 
+  ON e.job_id = j.job_id
+JOIN hr.departments d 
+  ON e.department_id = d.department_id
+WHERE d.manager_id IS NOT NULL;
+
+17. Show all employees and their manager’s country, including employees without a manager.
+
+SELECT e.first_name, c.country_name AS manager_country
+FROM hr.employees e
+LEFT JOIN hr.employees m 
+  ON e.manager_id = m.employee_id
+LEFT JOIN hr.departments md 
+  ON m.department_id = md.department_id
+LEFT JOIN hr.locations l 
+  ON md.location_id = l.location_id
+LEFT JOIN hr.countries c 
+  ON l.country_id = c.country_id;
+
+18. List all departments and the total commission of employees, including departments with no employees.
+
+SELECT d.department_name, SUM(e.commission_pct) AS total_commission
+FROM hr.departments d
+LEFT JOIN hr.employees e 
+  ON d.department_id = e.department_id
+GROUP BY d.department_name;
+
+19. Display employees along with their job history’s start and end dates, including employees with no history.
+
+SELECT e.first_name, jh.start_date, jh.end_date
+FROM hr.employees e
+LEFT JOIN hr.job_history jh 
+  ON e.employee_id = jh.employee_id;
+
+20. Retrieve employees with department city and country name, only if the department has a location assigned.
+
+SELECT e.first_name, l.city, c.country_name
+FROM hr.employees e
+JOIN hr.departments d 
+  ON e.department_id = d.department_id
+JOIN hr.locations l 
+  ON d.location_id = l.location_id
+JOIN hr.countries c 
+  ON l.country_id = c.country_id;
+
+21. Show all employees and the maximum salary of their job category, including employees without a job.
+
+SELECT e.first_name, j.max_salary
+FROM hr.employees e
+LEFT JOIN hr.jobs j 
+  ON e.job_id = j.job_id;
+
+22. List employees and the count of previous jobs they held in job history, including employees with no history.
+
+SELECT e.first_name, COUNT(jh.job_id) AS previous_jobs_count
+FROM hr.employees e
+LEFT JOIN hr.job_history jh 
+  ON e.employee_id = jh.employee_id
+GROUP BY e.employee_id, e.first_name;
+
+23. Retrieve all departments with the number of employees earning above average salary, including empty departments.
+
+SELECT d.department_name, COUNT(e.employee_id) AS above_avg_count
+FROM hr.departments d
+LEFT JOIN hr.employees e 
+  ON d.department_id = e.department_id 
+  AND e.salary > (SELECT AVG(salary) FROM hr.employees)
+GROUP BY d.department_name;
+
+24. Show all employees along with the name of their manager’s manager, including employees without a manager.
+
+SELECT e.first_name AS employee, mm.first_name AS managers_manager
+FROM hr.employees e
+LEFT JOIN hr.employees m 
+  ON e.manager_id = m.employee_id
+LEFT JOIN hr.employees mm 
+  ON m.manager_id = mm.employee_id;
+
+25. Display all employees with department and location city, filtering only for employees hired after 2010.
+
+SELECT e.first_name, d.department_name, l.city
+FROM hr.employees e
+JOIN hr.departments d 
+  ON e.department_id = d.department_id
+JOIN hr.locations l 
+  ON d.location_id = l.location_id
+WHERE e.hire_date > '2010-12-31';
+
+26. List all jobs and the total salary of employees assigned to them, including jobs without employees.
+
+SELECT j.job_title, COALESCE(SUM(e.salary), 0) AS total_salary
+FROM hr.jobs j
+LEFT JOIN hr.employees e 
+  ON j.job_id = e.job_id
+GROUP BY j.job_title;
+
+27. Retrieve employees and their job’s minimum salary, including employees without a job.
+
+SELECT e.first_name, j.min_salary
+FROM hr.employees e
+LEFT JOIN hr.jobs j 
+  ON e.job_id = j.job_id;
+
+28. Show departments along with the sum of salaries of employees hired after 2015, including departments with no such employees.
+
+SELECT d.department_name, SUM(e.salary) AS recent_hire_salary_sum
+FROM hr.departments d
+LEFT JOIN hr.employees e 
+  ON d.department_id = e.department_id 
+  AND e.hire_date > '2015-12-31'
+GROUP BY d.department_name;
+
+29. Display all employees with the name of the region of their department, only for regions in North America.
+
+SELECT e.first_name, r.region_name
+FROM hr.employees e
+JOIN hr.departments d 
+  ON e.department_id = d.department_id
+JOIN hr.locations l 
+  ON d.location_id = l.location_id
+JOIN hr.countries c 
+  ON l.country_id = c.country_id
+JOIN hr.regions r 
+  ON c.region_id = r.region_id
+WHERE r.region_name = 'Americas';
+
+30. List all employees along with the name of the country of their department manager, including employees without managers.
+
+SELECT e.first_name AS employee, c.country_name AS manager_country
+FROM hr.employees e
+LEFT JOIN hr.departments d 
+  ON e.department_id = d.department_id
+LEFT JOIN hr.employees m 
+  ON d.manager_id = m.employee_id
+LEFT JOIN hr.departments md 
+  ON m.department_id = md.department_id
+LEFT JOIN hr.locations l 
+  ON md.location_id = l.location_id
+LEFT JOIN hr.countries c 
+  ON l.country_id = c.country_id;
+
+31. Retrieve employees, their job, and department, only if their job history shows a prior department different from current.
+
+SELECT e.first_name, j.job_title, d.department_name
+FROM hr.employees e
+JOIN hr.jobs j 
+  ON e.job_id = j.job_id
+JOIN hr.departments d 
+  ON e.department_id = d.department_id
+JOIN hr.job_history jh 
+  ON e.employee_id = jh.employee_id
+WHERE jh.department_id <> e.department_id;
+
+32. Show all departments with average salary of employees, including departments with no employees.
+
+SELECT d.department_name, AVG(e.salary) AS avg_dept_salary
+FROM hr.departments d
+LEFT JOIN hr.employees e 
+  ON d.department_id = e.department_id
+GROUP BY d.department_name;
+
+33. Display employees with their manager’s name and job title, including employees without managers.
+
+SELECT e.first_name AS emp_name, m.first_name AS mgr_name, j.job_title AS mgr_job
+FROM hr.employees e
+LEFT JOIN hr.employees m 
+  ON e.manager_id = m.employee_id
+LEFT JOIN hr.jobs j 
+  ON m.job_id = j.job_id;
+
+34. List all employees and the number of jobs they held historically, including employees with no history.
+
+SELECT e.first_name, COUNT(jh.job_id) AS history_count
+FROM hr.employees e
+LEFT JOIN hr.job_history jh 
+  ON e.employee_id = jh.employee_id
+GROUP BY e.employee_id, e.first_name;
+
+35. Retrieve all employees, their department, and country, filtering only departments located in a city starting with ‘S’.
+
+SELECT e.first_name, d.department_name, c.country_name
+FROM hr.employees e
+JOIN hr.departments d 
+  ON e.department_id = d.department_id
+JOIN hr.locations l 
+  ON d.location_id = l.location_id
+JOIN hr.countries c 
+  ON l.country_id = c.country_id
+WHERE l.city LIKE 'S%';
+
+36. Display all employees and their job title, excluding employees whose job title is NULL but without removing them from the output.
+
+SELECT e.first_name, e.last_name, j.job_title
+FROM hr.employees e
+LEFT JOIN hr.jobs j 
+  ON e.job_id = j.job_id;
+
+37. List all departments and the sum of salaries of employees, ensuring departments with zero employees appear.
+
+SELECT d.department_name, COALESCE(SUM(e.salary), 0) AS salary_sum
+FROM hr.departments d
+LEFT JOIN hr.employees e 
+  ON d.department_id = e.department_id
+GROUP BY d.department_name;
+
+38. Show employees along with department manager name, including employees in departments with no manager.
+
+SELECT e.first_name AS employee, m.first_name AS dept_manager
+FROM hr.employees e
+LEFT JOIN hr.departments d 
+  ON e.department_id = d.department_id
+LEFT JOIN hr.employees m 
+  ON d.manager_id = m.employee_id;
+
+39. Retrieve all employees, their job, and department, avoiding row multiplication if multiple jobs exist in history.
+
+SELECT e.first_name, j.job_title, d.department_name
+FROM hr.employees e
+LEFT JOIN hr.jobs j 
+  ON e.job_id = j.job_id
+LEFT JOIN hr.departments d 
+  ON e.department_id = d.department_id;
+
+40. Display employees with department city, ensuring employees without a department still appear.
+
+SELECT e.first_name, l.city
+FROM hr.employees e
+LEFT JOIN hr.departments d 
+  ON e.department_id = d.department_id
+LEFT JOIN hr.locations l 
+  ON d.location_id = l.location_id;
+
+41. List all employees and their country, including employees whose department has no location assigned.
+
+SELECT e.first_name, c.country_name
+FROM hr.employees e
+LEFT JOIN hr.departments d 
+  ON e.department_id = d.department_id
+LEFT JOIN hr.locations l 
+  ON d.location_id = l.location_id
+LEFT JOIN hr.countries c 
+  ON l.country_id = c.country_id;
+
+42. Retrieve employees and their manager’s first and last name, only filtering for managers from the same department.
+
+SELECT e.first_name, m.first_name AS mgr_first, m.last_name AS mgr_last
+FROM hr.employees e
+JOIN hr.employees m 
+  ON e.manager_id = m.employee_id
+WHERE e.department_id = m.department_id;
+
+43. Show departments and count of employees with salary above 4000, including departments with no employees meeting the condition.
+
+SELECT d.department_name, COUNT(e.employee_id) AS count_salary_gt_4000
+FROM hr.departments d
+LEFT JOIN hr.employees e 
+  ON d.department_id = e.department_id 
+  AND e.salary > 4000
+GROUP BY d.department_name;
+
+44. Display employees with job title and department name, ensuring filtering on department happens in the correct JOIN.
+
+SELECT e.first_name, j.job_title, d.department_name
+FROM hr.employees e
+LEFT JOIN hr.jobs j 
+  ON e.job_id = j.job_id
+LEFT JOIN hr.departments d 
+  ON e.department_id = d.department_id;
+
+45. List employees, their job, and department, avoiding duplicates caused by multiple managers in departments.
+
+SELECT DISTINCT e.employee_id, e.first_name, j.job_title, d.department_name
+FROM hr.employees e
+LEFT JOIN hr.jobs j 
+  ON e.job_id = j.job_id
+LEFT JOIN hr.departments d 
+  ON e.department_id = d.department_id;
+
+46. Retrieve employees and the number of previous jobs held, including employees with no job history.
+
+SELECT e.first_name, COUNT(jh.job_id) AS prev_jobs
+FROM hr.employees e
+LEFT JOIN hr.job_history jh 
+  ON e.employee_id = jh.employee_id
+GROUP BY e.employee_id, e.first_name;
+
+47. Show employees with department name and region, only including regions with more than one department.
+
+SELECT e.first_name, d.department_name, r.region_name
+FROM hr.employees e
+JOIN hr.departments d 
+  ON e.department_id = d.department_id
+JOIN hr.locations l 
+  ON d.location_id = l.location_id
+JOIN hr.countries c 
+  ON l.country_id = c.country_id
+JOIN hr.regions r 
+  ON c.region_id = r.region_id
+WHERE r.region_id IN (
+    SELECT c2.region_id 
+    FROM hr.departments d2 
+    JOIN hr.locations l2 ON d2.location_id = l2.location_id
+    JOIN hr.countries c2 ON l2.country_id = c2.country_id
+    GROUP BY c2.region_id 
+    HAVING COUNT(d2.department_id) > 1
+);
+
+48. Display employees with their manager’s manager, ensuring NULLs for employees without multi-level managers.
+
+SELECT e.first_name AS employee, mm.first_name AS managers_manager
+FROM hr.employees e
+LEFT JOIN hr.employees m 
+  ON e.manager_id = m.employee_id
+LEFT JOIN hr.employees mm 
+  ON m.manager_id = mm.employee_id;
+
+49. List all jobs and total salary, including jobs with no employees assigned.
+
+SELECT j.job_title, COALESCE(SUM(e.salary), 0) AS total_salary
+FROM hr.jobs j
+LEFT JOIN hr.employees e 
+  ON j.job_id = e.job_id
+GROUP BY j.job_title;
+
+50. Retrieve employees with their department, location, and region, ensuring employees without departments or locations still appear.
+
+SELECT e.first_name, d.department_name, l.city, r.region_name
+FROM hr.employees e
+LEFT JOIN hr.departments d 
+  ON e.department_id = d.department_id
+LEFT JOIN hr.locations l 
+  ON d.location_id = l.location_id
+LEFT JOIN hr.countries c 
+  ON l.country_id = c.country_id
+LEFT JOIN hr.regions r 
+  ON c.region_id = r.region_id;

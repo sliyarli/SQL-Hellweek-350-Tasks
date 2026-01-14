@@ -1,0 +1,516 @@
+Day 5: ADVANCED SQL LOGIC (Subqueries, Nested Logic & Traps)
+------------------------------------------------------------
+
+1. Find all employees whose salary is greater than the average salary of all employees.
+
+SELECT * FROM hr.employees 
+WHERE salary > (SELECT AVG(salary) FROM hr.employees);
+
+2. List the first and last names of employees who earn less than the highest salary in the company.
+
+SELECT first_name, last_name 
+FROM hr.employees 
+WHERE salary < (SELECT MAX(salary) FROM hr.employees);
+
+3. Identify employees whose salary is equal to the minimum salary in their department.
+
+SELECT * FROM hr.employees e 
+WHERE salary = (
+    SELECT MIN(salary) 
+    FROM hr.employees s 
+    WHERE s.department_id = e.department_id
+);
+
+4. Retrieve employee IDs of those whose commission_pct is higher than the company-wide average commission_pct.
+
+SELECT employee_id 
+FROM hr.employees 
+WHERE commission_pct > (SELECT AVG(commission_pct) FROM hr.employees);
+
+5. Show first and last names of employees whose salary matches the maximum salary in their job_id.
+
+SELECT first_name, last_name 
+FROM hr.employees e 
+WHERE salary = (
+    SELECT MAX(salary) 
+    FROM hr.employees s 
+    WHERE s.job_id = e.job_id
+);
+
+6. List departments where the average employee salary exceeds the company average salary.
+
+SELECT department_id 
+FROM hr.employees 
+GROUP BY department_id 
+HAVING AVG(salary) > (SELECT AVG(salary) FROM hr.employees);
+
+7. Find employees whose salary is less than the average salary of employees in department 50.
+
+SELECT * 
+FROM hr.employees 
+WHERE salary < (
+    SELECT AVG(salary) 
+    FROM hr.employees 
+    WHERE department_id = 50
+);
+
+8. Identify employees whose hire_date is after the latest hire_date in department 90.
+
+SELECT * 
+FROM hr.employees 
+WHERE hire_date > (
+    SELECT MAX(hire_date) 
+    FROM hr.employees 
+    WHERE department_id = 90
+);
+
+9. Retrieve job_ids where the maximum salary is higher than the overall average salary.
+
+SELECT job_id 
+FROM hr.employees 
+GROUP BY job_id 
+HAVING MAX(salary) > (SELECT AVG(salary) FROM hr.employees);
+
+10. List employees whose salary is not equal to the minimum salary of department 80.
+
+SELECT * 
+FROM hr.employees 
+WHERE salary <> (
+    SELECT MIN(salary) 
+    FROM hr.employees 
+    WHERE department_id = 80
+);
+
+11. Find employees whose salary is between the minimum and maximum salaries of their department.
+
+SELECT * 
+FROM hr.employees e 
+WHERE salary > (
+    SELECT MIN(salary) 
+    FROM hr.employees s 
+    WHERE s.department_id = e.department_id
+) 
+AND salary < (
+    SELECT MAX(salary) 
+    FROM hr.employees s 
+    WHERE s.department_id = e.department_id
+);
+
+12. Retrieve first and last names of employees whose manager_id matches the employee_id of the employee with the highest salary.
+
+SELECT first_name, last_name 
+FROM hr.employees 
+WHERE manager_id = (
+    SELECT employee_id 
+    FROM hr.employees 
+    WHERE salary = (SELECT MAX(salary) FROM hr.employees)
+    FETCH FIRST 1 ROWS ONLY
+);
+
+13. Show employees in departments where the total salary exceeds 100,000.
+
+SELECT * FROM hr.employees 
+WHERE department_id IN (
+    SELECT department_id 
+    FROM hr.employees 
+    GROUP BY department_id 
+    HAVING SUM(salary) > 100000
+);
+
+14. Find jobs where the average salary is below the average salary of all jobs.
+
+/* Note: "Average salary of all jobs" implies avg of job averages or overall avg? Usually overall. */
+SELECT job_id 
+FROM hr.employees 
+GROUP BY job_id 
+HAVING AVG(salary) < (SELECT AVG(salary) FROM hr.employees);
+
+15. Identify employees whose department_id matches a department with fewer than 5 employees.
+
+SELECT * FROM hr.employees 
+WHERE department_id IN (
+    SELECT department_id 
+    FROM hr.employees 
+    GROUP BY department_id 
+    HAVING COUNT(*) < 5
+);
+
+16. List employees whose department_id is in departments with a total salary greater than 500,000.
+
+SELECT * FROM hr.employees 
+WHERE department_id IN (
+    SELECT department_id 
+    FROM hr.employees 
+    GROUP BY department_id 
+    HAVING SUM(salary) > 500000
+);
+
+17. Find employees who work in departments where at least one employee earns more than 15,000.
+
+SELECT * FROM hr.employees e 
+WHERE EXISTS (
+    SELECT 1 
+    FROM hr.employees s 
+    WHERE s.department_id = e.department_id 
+      AND s.salary > 15000
+);
+
+18. Retrieve first and last names of employees whose job_id exists in jobs with maximum salary above 12,000.
+
+SELECT first_name, last_name 
+FROM hr.employees 
+WHERE job_id IN (
+    SELECT job_id 
+    FROM hr.jobs 
+    WHERE max_salary > 12000
+);
+
+19. Show employees whose salary is in the top three salaries of the company.
+
+SELECT * 
+FROM hr.employees 
+WHERE salary IN (
+    SELECT DISTINCT salary 
+    FROM hr.employees 
+    ORDER BY salary DESC 
+    FETCH FIRST 3 ROWS ONLY
+);
+
+20. List employees whose commission_pct is in the list of all non-null commission_pct values.
+
+SELECT * 
+FROM hr.employees 
+WHERE commission_pct IN (
+    SELECT commission_pct 
+    FROM hr.employees 
+    WHERE commission_pct IS NOT NULL
+);
+
+21. Find employees whose job_id exists in jobs with minimum salary less than 5,000.
+
+SELECT * 
+FROM hr.employees 
+WHERE job_id IN (
+    SELECT job_id 
+    FROM hr.jobs 
+    WHERE min_salary < 5000
+);
+
+22. Retrieve employees in departments that have more than 10 employees.
+
+SELECT * 
+FROM hr.employees 
+WHERE department_id IN (
+    SELECT department_id 
+    FROM hr.employees 
+    GROUP BY department_id 
+    HAVING COUNT(*) > 10
+);
+
+23. Identify employees whose salary is in the list of salaries from department 60.
+
+SELECT * 
+FROM hr.employees 
+WHERE salary IN (
+    SELECT salary 
+    FROM hr.employees 
+    WHERE department_id = 60
+);
+
+24. Show employees whose salary is not in the list of salaries for department 90.
+
+SELECT * 
+FROM hr.employees 
+WHERE salary NOT IN (
+    SELECT salary 
+    FROM hr.employees 
+    WHERE department_id = 90
+);
+
+25. List employees whose department_id exists in departments located in location_id 1400.
+
+SELECT * 
+FROM hr.employees 
+WHERE department_id IN (
+    SELECT department_id 
+    FROM hr.departments 
+    WHERE location_id = 1400
+);
+
+26. Find employees whose job_id exists in jobs where maximum salary exceeds 12,000 and minimum salary exceeds 5,000.
+
+SELECT * 
+FROM hr.employees 
+WHERE job_id IN (
+    SELECT job_id 
+    FROM hr.jobs 
+    WHERE max_salary > 12000 
+      AND min_salary > 5000
+);
+
+27. Retrieve employees whose department_id is in the list of departments with average salary above 7,000.
+
+SELECT * 
+FROM hr.employees 
+WHERE department_id IN (
+    SELECT department_id 
+    FROM hr.employees 
+    GROUP BY department_id 
+    HAVING AVG(salary) > 7000
+);
+
+28. Show employees whose department_id exists in departments where total salaries are below 200,000.
+
+SELECT * 
+FROM hr.employees 
+WHERE department_id IN (
+    SELECT department_id 
+    FROM hr.employees 
+    GROUP BY department_id 
+    HAVING SUM(salary) < 200000
+);
+
+29. List employees whose manager_id exists in employees with salary above 10,000.
+
+SELECT * 
+FROM hr.employees 
+WHERE manager_id IN (
+    SELECT employee_id 
+    FROM hr.employees 
+    WHERE salary > 10000
+);
+
+30. Identify employees whose salary is in the list of salaries for jobs with more than 5 employees.
+
+SELECT * 
+FROM hr.employees 
+WHERE salary IN (
+    SELECT salary 
+    FROM hr.employees 
+    WHERE job_id IN (
+        SELECT job_id 
+        FROM hr.employees 
+        GROUP BY job_id 
+        HAVING COUNT(*) > 5
+    )
+);
+
+31. Find employees whose salary exceeds the average salary of their department but is less than the overall average.
+
+SELECT * 
+FROM hr.employees e 
+WHERE salary > (
+    SELECT AVG(salary) 
+    FROM hr.employees s 
+    WHERE s.department_id = e.department_id
+) 
+AND salary < (SELECT AVG(salary) FROM hr.employees);
+
+32. Retrieve employees whose department_id exists in departments with maximum salary greater than 15,000.
+
+SELECT * FROM hr.employees 
+WHERE department_id IN (
+    SELECT department_id 
+    FROM hr.employees 
+    GROUP BY department_id 
+    HAVING MAX(salary) > 15000
+);
+
+33. List employees whose job_id exists in jobs with salary range between 4,000 and 10,000.
+
+SELECT * 
+FROM hr.employees 
+WHERE job_id IN (
+    SELECT job_id 
+    FROM hr.jobs 
+    WHERE min_salary >= 4000 
+      AND max_salary <= 10000
+);
+
+34. Show employees whose salary is equal to the average salary of their job_id.
+
+SELECT * 
+FROM hr.employees e 
+WHERE salary = (
+    SELECT AVG(salary) 
+    FROM hr.employees s 
+    WHERE s.job_id = e.job_id
+);
+
+35. Find employees whose department_id exists in departments with fewer employees than the company average.
+
+SELECT * 
+FROM hr.employees 
+WHERE department_id IN (
+    SELECT department_id 
+    FROM hr.employees 
+    GROUP BY department_id 
+    HAVING COUNT(*) < (
+        SELECT COUNT(*) / COUNT(DISTINCT department_id) 
+        FROM hr.employees
+    )
+);
+
+36. List employees whose salary is higher than all salaries in department 50.
+
+SELECT * FROM hr.employees 
+WHERE salary > ALL (
+    SELECT salary 
+    FROM hr.employees 
+    WHERE department_id = 50
+);
+
+37. Find employees whose salary is lower than any salary in department 80.
+
+/* "Lower than ANY" implies < MAX. "Lower than ALL" implies < MIN. Using < MIN for safer logic */
+SELECT * FROM hr.employees 
+WHERE salary < (
+    SELECT MIN(salary) 
+    FROM hr.employees 
+    WHERE department_id = 80
+);
+
+38. Show employees whose salary is higher than the average salary of their department but lower than the highest salary in the company.
+
+SELECT * FROM hr.employees e 
+WHERE salary > (
+    SELECT AVG(salary) 
+    FROM hr.employees s 
+    WHERE s.department_id = e.department_id
+) 
+AND salary < (SELECT MAX(salary) FROM hr.employees);
+
+39. Identify employees whose salary is greater than the sum of salaries in department 90 divided by 10.
+
+SELECT * FROM hr.employees 
+WHERE salary > (
+    SELECT SUM(salary) / 10 
+    FROM hr.employees 
+    WHERE department_id = 90
+);
+
+40. Retrieve employees whose salary is not the minimum in their department but less than the average of all salaries.
+
+SELECT * FROM hr.employees e 
+WHERE salary <> (
+    SELECT MIN(salary) 
+    FROM hr.employees s 
+    WHERE s.department_id = e.department_id
+) 
+AND salary < (SELECT AVG(salary) FROM hr.employees);
+
+41. List employees whose salary exceeds the salary of their manager.
+
+SELECT * FROM hr.employees e 
+WHERE salary > (
+    SELECT salary 
+    FROM hr.employees m 
+    WHERE m.employee_id = e.manager_id
+);
+
+42. Find departments where the total salary is less than the total salary of department 60.
+
+SELECT department_id 
+FROM hr.employees 
+GROUP BY department_id 
+HAVING SUM(salary) < (
+    SELECT SUM(salary) 
+    FROM hr.employees 
+    WHERE department_id = 60
+);
+
+43. Show employees whose salary equals the maximum salary among employees hired after 2005-01-01.
+
+SELECT * FROM hr.employees 
+WHERE salary = (
+    SELECT MAX(salary) 
+    FROM hr.employees 
+    WHERE hire_date > '2005-01-01'
+);
+
+44. Identify employees whose salary is higher than the average salary of employees with the same job_id but lower than the maximum in the company.
+
+SELECT * FROM hr.employees e 
+WHERE salary > (
+    SELECT AVG(salary) 
+    FROM hr.employees s 
+    WHERE s.job_id = e.job_id
+) 
+AND salary < (SELECT MAX(salary) FROM hr.employees);
+
+45. Retrieve employees whose salary is less than the maximum salary of employees in a different department.
+
+SELECT * FROM hr.employees e 
+WHERE salary < ANY (
+    SELECT MAX(salary) 
+    FROM hr.employees s 
+    WHERE s.department_id <> e.department_id 
+    GROUP BY s.department_id
+);
+
+46. List employees whose salary is not in the list of salaries for employees hired before 2000.
+
+SELECT * FROM hr.employees 
+WHERE salary NOT IN (
+    SELECT salary 
+    FROM hr.employees 
+    WHERE hire_date < '2000-01-01'
+);
+
+47. Find employees whose salary is greater than all salaries in department 70 but less than the average salary of department 50.
+
+SELECT * 
+FROM hr.employees 
+WHERE salary > ALL (
+    SELECT salary 
+    FROM hr.employees 
+    WHERE department_id = 70
+) 
+AND salary < (
+    SELECT AVG(salary) 
+    FROM hr.employees 
+    WHERE department_id = 50
+);
+
+48. Show employees whose department has a higher total salary than any department in location 1700.
+
+SELECT * FROM hr.employees e 
+WHERE (
+    SELECT SUM(salary) 
+    FROM hr.employees s 
+    WHERE s.department_id = e.department_id
+) > (
+    SELECT MAX(dept_total) 
+    FROM (
+        SELECT SUM(salary) as dept_total
+        FROM hr.employees emp 
+        JOIN hr.departments dep ON emp.department_id = dep.department_id 
+        WHERE dep.location_id = 1700
+        GROUP BY emp.department_id
+    ) t
+);
+
+49. Identify employees whose salary is greater than the average salary of their job_id and whose department has more than 5 employees.
+
+SELECT * FROM hr.employees e 
+WHERE salary > (
+    SELECT AVG(salary) 
+    FROM hr.employees s 
+    WHERE s.job_id = e.job_id
+) 
+AND department_id IN (
+    SELECT department_id 
+    FROM hr.employees 
+    GROUP BY department_id 
+    HAVING COUNT(*) > 5
+);
+
+50. Retrieve employees whose salary is lower than the highest salary in their department but higher than the average salary across all departments.
+
+SELECT * FROM hr.employees e 
+WHERE salary < (
+    SELECT MAX(salary) 
+    FROM hr.employees s 
+    WHERE s.department_id = e.department_id
+) 
+AND salary > (SELECT AVG(salary) FROM hr.employees);

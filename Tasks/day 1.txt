@@ -1,0 +1,199 @@
+1. Select all employees whose salary is greater than 5000.
+
+
+
+2. Select all employees whose department_id is equal to 60.
+
+
+
+3. Select all employees hired after 01-01-2005.
+
+
+
+4. Select employees whose first_name is exactly 'David'.
+
+
+
+5. Select employees whose job_id is 'IT_PROG'.
+
+
+
+6. Select employees whose salary is between 3000 and 7000.
+
+
+
+7. Select employees whose department_id is either 10, 20, or 30.
+
+
+
+8. Select employees whose last_name starts with the letter 'S'.
+
+
+
+9. Select employees whose last_name contains the string 'an'.
+
+
+
+10. Select employees whose commission_pct is NULL.
+
+
+
+11. Select employees whose commission_pct is NOT NULL.
+
+
+
+12. Select employees whose salary is less than or equal to 4000.
+
+
+
+13. Select employees whose employee_id is greater than 150.
+
+
+
+14. Select employees ordered by salary in ascending order.
+
+
+
+15. Select the first 5 employees when ordered by hire_date.
+
+
+
+16. Select employees whose salary is greater than 5000 and department_id is 50.
+
+
+
+17. Select employees whose salary is greater than 5000 or department_id is 50.
+
+
+
+18. Select employees whose department_id is 50 or 60 and salary is greater than 6000.
+
+
+
+19. Select employees whose department_id is between 30 and 60 and salary is less than 8000.
+
+
+
+20. Select employees whose job_id is 'SA_REP' and commission_pct is NOT NULL.
+
+
+
+21. Select employees whose job_id is 'SA_REP' or commission_pct is NOT NULL.
+
+
+
+22. Select employees whose last_name starts with 'A' and salary is greater than 4000.
+
+
+
+23. Select employees whose last_name starts with 'A' or salary is greater than 4000.
+
+
+
+24. Select employees whose salary is between 3000 and 9000 and commission_pct is NULL.
+
+
+
+25. Select employees whose department_id is in (20, 40, 60) and salary is greater than 5000.
+
+
+
+26. Select employees whose department_id is NOT in (10, 20) and salary is less than 7000.
+
+
+
+27. Select employees whose hire_date is before 01-01-2008 and salary is greater than 6000.
+
+
+
+28. Select employees whose hire_date is after 01-01-2008 or commission_pct is NULL.
+
+
+
+29. Select employees whose first_name contains 'a' and last_name contains 'e'.
+
+
+
+30. Select employees whose salary * 12 is greater than 100000.
+
+
+
+31. Select employees whose salary + 500 is between 4000 and 6000.
+
+
+
+32. Select employees whose department_id is NULL.
+
+
+
+33. Select employees whose department_id is NOT NULL and salary is greater than 4500.
+
+
+
+34. Select employees ordered by salary descending, then hire_date ascending.
+
+
+
+35. Select the top 10 highest-paid employees.
+
+
+
+36. Select employees whose department_id is 50 and salary is greater than 5000 or commission_pct is NOT NULL.
+
+
+
+37. Select employees whose department_id is 50 or salary is greater than 5000 and commission_pct is NOT NULL.
+
+
+
+38. Select employees whose salary is between 4000 and 7000 and department_id is 60 or 80.
+
+
+
+39. Select employees whose last_name starts with 'S' and department_id is 80 or salary is greater than 9000.
+
+
+
+40. Select employees whose commission_pct is NULL and job_id is 'IT_PROG' or salary is greater than 8000.
+
+
+
+41. Select employees whose salary * 12 is less than 60000 and commission_pct is NOT NULL.
+
+
+
+42. Select employees whose salary is greater than 5000 and salary + 500 is less than 6000.
+
+
+
+43. Select employees whose hire_date is between 01-01-2004 and 31-12-2007 and department_id is NOT NULL.
+
+
+
+44. Select employees whose first_name starts with 'J' and last_name does not contain 'a'.
+
+
+
+45. Select employees whose department_id is in (50, 60) and commission_pct is NULL.
+
+
+
+46. Select employees whose department_id is in (50, 60) or commission_pct is NULL, ordered by salary descending.
+
+
+
+47. Select employees whose salary is greater than 7000, ordered by salary ascending, return only 3 rows.
+
+
+
+48. Select distinct job_id values where salary is greater than 6000.
+
+
+
+49. Select employees whose last_name contains 'son' and salary is between 5000 and 10000.
+
+
+
+50. Select employees whose department_id is NOT NULL and salary is NOT between 4000 and 8000, ordered by hire_date descending, return only 5 rows.
+
+

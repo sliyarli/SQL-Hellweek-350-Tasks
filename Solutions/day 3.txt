@@ -1,0 +1,354 @@
+Day 3: AGGREGATION, GROUP BY & SUBQUERIES -----------------------------------------------------------------------
+
+1. Count the total number of employees per department.
+
+SELECT department_id, COUNT(*) AS employee_count
+FROM hr.employees
+GROUP BY department_id;
+
+2. Show the average salary for each department.
+
+SELECT department_id, ROUND(AVG(salary), 2) AS avg_salary
+FROM hr.employees
+GROUP BY department_id;
+
+3. Display the minimum salary in each job role.
+
+SELECT job_id, MIN(salary) AS min_salary
+FROM hr.employees
+GROUP BY job_id;
+
+4. Display the maximum salary for each job role.
+
+SELECT job_id, MAX(salary) AS max_salary
+FROM hr.employees
+GROUP BY job_id;
+
+5. Show the total salary paid per department.
+
+SELECT department_id, SUM(salary) AS total_salary
+FROM hr.employees
+GROUP BY department_id;
+
+6. Count how many employees have a commission, grouped by department.
+
+SELECT department_id, COUNT(commission_pct) AS commissioned_employees
+FROM hr.employees
+GROUP BY department_id;
+
+7. Show the average salary per manager.
+
+SELECT manager_id, ROUND(AVG(salary), 2) AS avg_team_salary
+FROM hr.employees
+WHERE manager_id IS NOT NULL
+GROUP BY manager_id;
+
+8. Display the number of employees per job role.
+
+SELECT job_id, COUNT(*) AS employee_count
+FROM hr.employees
+GROUP BY job_id;
+
+9. Show the minimum and maximum salary per department.
+
+SELECT department_id, MIN(salary) AS min_sal, MAX(salary) AS max_sal
+FROM hr.employees
+GROUP BY department_id;
+
+10. Count distinct job roles per department.
+
+SELECT department_id, COUNT(DISTINCT job_id) AS distinct_jobs
+FROM hr.employees
+GROUP BY department_id;
+
+11. Show departments where the average salary is greater than 5000.
+
+SELECT department_id, AVG(salary) AS avg_salary
+FROM hr.employees
+GROUP BY department_id
+HAVING AVG(salary) > 5000;
+
+12. List job roles that have more than 5 employees.
+
+SELECT job_id, COUNT(*) AS employee_count
+FROM hr.employees
+GROUP BY job_id
+HAVING COUNT(*) > 5;
+
+13. Show managers who manage more than 3 employees.
+
+SELECT manager_id, COUNT(*) AS direct_reports
+FROM hr.employees
+WHERE manager_id IS NOT NULL
+GROUP BY manager_id
+HAVING COUNT(*) > 3;
+
+14. Display departments where the total salary exceeds 100000.
+
+SELECT department_id, SUM(salary) AS total_salary
+FROM hr.employees
+GROUP BY department_id
+HAVING SUM(salary) > 100000;
+
+15. Show job roles where the minimum salary is below 3000.
+
+SELECT job_id, MIN(salary) AS min_sal
+FROM hr.employees
+GROUP BY job_id
+HAVING MIN(salary) < 3000;
+
+16. Show departments with at least 10 employees.
+
+SELECT department_id, COUNT(*) AS emp_count
+FROM hr.employees
+GROUP BY department_id
+HAVING COUNT(*) >= 10;
+
+17. Display job roles where the average salary is between 4000 and 8000.
+
+SELECT job_id, AVG(salary) AS avg_sal
+FROM hr.employees
+GROUP BY job_id
+HAVING AVG(salary) BETWEEN 4000 AND 8000;
+
+18. Show managers whose team’s maximum salary is greater than 9000.
+
+SELECT manager_id, MAX(salary) AS max_team_sal
+FROM hr.employees
+WHERE manager_id IS NOT NULL
+GROUP BY manager_id
+HAVING MAX(salary) > 9000;
+
+19. Display departments where the difference between max and min salary is greater than 5000.
+
+SELECT department_id, MAX(salary) - MIN(salary) AS salary_diff
+FROM hr.employees
+GROUP BY department_id
+HAVING (MAX(salary) - MIN(salary)) > 5000;
+
+20. Show job roles with more than one distinct salary value.
+
+SELECT job_id, COUNT(DISTINCT salary) AS distinct_salaries
+FROM hr.employees
+GROUP BY job_id
+HAVING COUNT(DISTINCT salary) > 1;
+
+21. Display departments where the count of employees without commission is greater than 5.
+
+SELECT department_id, COUNT(*) - COUNT(commission_pct) AS no_commission_count
+FROM hr.employees
+GROUP BY department_id
+HAVING (COUNT(*) - COUNT(commission_pct)) > 5;
+
+22. Show managers whose average team salary is lower than the company-wide average salary.
+
+SELECT manager_id, AVG(salary) AS team_avg
+FROM hr.employees
+WHERE manager_id IS NOT NULL
+GROUP BY manager_id
+HAVING AVG(salary) < (SELECT AVG(salary) FROM hr.employees);
+
+23. Display job roles where the total salary is less than 20000.
+
+SELECT job_id, SUM(salary) AS total_sal
+FROM hr.employees
+GROUP BY job_id
+HAVING SUM(salary) < 20000;
+
+24. Show departments that have both commissioned and non-commissioned employees.
+
+SELECT department_id
+FROM hr.employees
+GROUP BY department_id
+HAVING COUNT(commission_pct) > 0 
+   AND (COUNT(*) - COUNT(commission_pct)) > 0;
+
+25. Display departments where the average salary is higher than the overall average salary.
+
+SELECT department_id, AVG(salary)
+FROM hr.employees
+GROUP BY department_id
+HAVING AVG(salary) > (SELECT AVG(salary) FROM hr.employees);
+
+26. Show job roles where the minimum salary is greater than the maximum salary of another job role.
+
+SELECT job_id
+FROM hr.employees
+GROUP BY job_id
+HAVING MIN(salary) > (SELECT MIN(max_sal) FROM (SELECT MAX(salary) as max_sal FROM hr.employees GROUP BY job_id) t);
+
+27. Display managers who manage employees across more than one department.
+
+SELECT manager_id, COUNT(DISTINCT department_id) AS dept_count
+FROM hr.employees
+WHERE manager_id IS NOT NULL
+GROUP BY manager_id
+HAVING COUNT(DISTINCT department_id) > 1;
+
+28. Show departments where the highest-paid employee earns more than twice the department’s average salary.
+
+SELECT department_id
+FROM hr.employees
+GROUP BY department_id
+HAVING MAX(salary) > (2 * AVG(salary));
+
+29. Display job roles where exactly two employees share the same job role.
+
+SELECT job_id, COUNT(*) 
+FROM hr.employees
+GROUP BY job_id
+HAVING COUNT(*) = 2;
+
+30. Show departments where the sum of salaries for employees hired after 2005 exceeds 50000.
+
+SELECT department_id, SUM(CASE WHEN hire_date > '2005-12-31' THEN salary ELSE 0 END) AS recent_hire_salary_sum
+FROM hr.employees
+GROUP BY department_id
+HAVING SUM(CASE WHEN hire_date > '2005-12-31' THEN salary ELSE 0 END) > 50000;
+
+31. Show departments where the number of employees with salary above 8000 is greater than the number with salary below 3000.
+
+SELECT department_id
+FROM hr.employees
+GROUP BY department_id
+HAVING COUNT(CASE WHEN salary > 8000 THEN 1 END) > COUNT(CASE WHEN salary < 3000 THEN 1 END);
+
+32. Display job roles where the average salary excluding commissioned employees is higher than including them.
+
+SELECT job_id
+FROM hr.employees
+GROUP BY job_id
+HAVING AVG(CASE WHEN commission_pct IS NULL THEN salary END) > AVG(salary);
+
+33. Show managers whose team has at least one employee earning the department’s minimum salary.
+
+SELECT manager_id
+FROM hr.employees e
+WHERE salary = (SELECT MIN(salary) FROM hr.employees WHERE department_id = e.department_id)
+GROUP BY manager_id;
+
+34. Display departments where removing the lowest salary employee would increase the department’s average salary.
+
+SELECT department_id
+FROM hr.employees
+GROUP BY department_id
+HAVING AVG(salary) < (SUM(salary) - MIN(salary)) / NULLIF(COUNT(*) - 1, 0);
+
+35. Show job roles where the maximum salary equals the department maximum salary.
+
+SELECT e.job_id
+FROM hr.employees e
+GROUP BY e.job_id, e.department_id
+HAVING MAX(e.salary) = (SELECT MAX(salary) FROM hr.employees WHERE department_id = e.department_id);
+
+36. Display departments where all employees earn more than 4000.
+
+SELECT department_id
+FROM hr.employees
+GROUP BY department_id
+HAVING MIN(salary) > 4000;
+
+37. Show job roles where no employee earns the department’s maximum salary.
+
+SELECT e.job_id
+FROM hr.employees e
+GROUP BY e.job_id, e.department_id
+HAVING MAX(e.salary) < (SELECT MAX(salary) FROM hr.employees WHERE department_id = e.department_id);
+
+38. Display managers whose team salary total is higher than at least two other managers.
+
+SELECT manager_id, SUM(salary)
+FROM hr.employees
+WHERE manager_id IS NOT NULL
+GROUP BY manager_id
+ORDER BY SUM(salary) DESC
+OFFSET 2 ROWS FETCH NEXT 100 ROWS ONLY;
+
+39. Show departments where exactly one employee earns the department’s maximum salary.
+
+SELECT department_id
+FROM hr.employees e
+WHERE salary = (SELECT MAX(salary) FROM hr.employees WHERE department_id = e.department_id)
+GROUP BY department_id
+HAVING COUNT(*) = 1;
+
+40. Display job roles where the average salary is lower than the company-wide minimum salary.
+
+SELECT job_id
+FROM hr.employees
+GROUP BY job_id
+HAVING AVG(salary) < (SELECT MIN(salary) FROM hr.employees);
+
+41. Show departments where the difference between average salary and minimum salary is greater than 3000.
+
+SELECT department_id
+FROM hr.employees
+GROUP BY department_id
+HAVING (AVG(salary) - MIN(salary)) > 3000;
+
+42. Display managers who manage employees with salaries both above and below the overall average.
+
+SELECT manager_id
+FROM hr.employees
+GROUP BY manager_id
+HAVING MAX(salary) > (SELECT AVG(salary) FROM hr.employees)
+   AND MIN(salary) < (SELECT AVG(salary) FROM hr.employees);
+
+43. Show job roles where the total salary contribution exceeds 10% of the company’s total salary.
+
+SELECT job_id, SUM(salary)
+FROM hr.employees
+GROUP BY job_id
+HAVING SUM(salary) > (SELECT SUM(salary) * 0.10 FROM hr.employees);
+
+44. Display departments where the number of distinct job roles is greater than the number of managers.
+
+SELECT department_id
+FROM hr.employees
+GROUP BY department_id
+HAVING COUNT(DISTINCT job_id) > COUNT(DISTINCT manager_id);
+
+45. Show job roles where the lowest-paid employee earns more than the highest-paid employee of another job role.
+
+SELECT job_id
+FROM hr.employees
+GROUP BY job_id
+HAVING MIN(salary) > (SELECT MIN(max_sal) FROM (SELECT MAX(salary) as max_sal FROM hr.employees GROUP BY job_id) sub);
+
+46. Display departments where the average salary of commissioned employees is lower than non-commissioned employees.
+
+SELECT department_id
+FROM hr.employees
+GROUP BY department_id
+HAVING AVG(CASE WHEN commission_pct IS NOT NULL THEN salary END) < AVG(CASE WHEN commission_pct IS NULL THEN salary END);
+
+47. Show managers whose team contains the overall highest-paid employee.
+
+SELECT manager_id
+FROM hr.employees
+WHERE salary = (SELECT MAX(salary) FROM hr.employees)
+GROUP BY manager_id;
+
+48. Display job roles where every employee earns the same salary.
+
+SELECT job_id
+FROM hr.employees
+GROUP BY job_id
+HAVING MIN(salary) = MAX(salary);
+
+49. Show departments where the average salary ranks in the top 3 among all departments.
+
+SELECT department_id
+FROM hr.employees
+GROUP BY department_id
+ORDER BY AVG(salary) DESC
+FETCH FIRST 3 ROWS ONLY;
+
+50. Display managers whose team’s salary range is the largest in the company.
+
+SELECT manager_id
+FROM hr.employees
+WHERE manager_id IS NOT NULL
+GROUP BY manager_id
+ORDER BY (MAX(salary) - MIN(salary)) DESC
+FETCH FIRST 1 ROWS ONLY;

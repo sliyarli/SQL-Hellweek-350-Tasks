@@ -1,0 +1,200 @@
+Day 3: AGGREGATION, GROUP BY & SUBQUERIES 
+-----------------------------------------------------------------------
+
+1. Count the total number of employees per department.
+
+
+
+2. Show the average salary for each department.
+
+
+
+3. Display the minimum salary in each job role.
+
+
+
+4. Display the maximum salary for each job role.
+
+
+
+5. Show the total salary paid per department.
+
+
+
+6. Count how many employees have a commission, grouped by department.
+
+
+
+7. Show the average salary per manager.
+
+
+
+8. Display the number of employees per job role.
+
+
+
+9. Show the minimum and maximum salary per department.
+
+
+
+10. Count distinct job roles per department.
+
+
+
+11. Show departments where the average salary is greater than 5000.
+
+
+
+12. List job roles that have more than 5 employees.
+
+
+
+13. Show managers who manage more than 3 employees.
+
+
+
+14. Display departments where the total salary exceeds 100000.
+
+
+
+15. Show job roles where the minimum salary is below 3000.
+
+
+
+16. Show departments with at least 10 employees.
+
+
+
+17. Display job roles where the average salary is between 4000 and 8000.
+
+
+
+18. Show managers whose team’s maximum salary is greater than 9000.
+
+
+
+19. Display departments where the difference between max and min salary is greater than 5000.
+
+
+
+20. Show job roles with more than one distinct salary value.
+
+
+
+21. Display departments where the count of employees without commission is greater than 5.
+
+
+
+22. Show managers whose average team salary is lower than the company-wide average salary.
+
+
+
+23. Display job roles where the total salary is less than 20000.
+
+
+
+24. Show departments that have both commissioned and non-commissioned employees.
+
+
+
+25. Display departments where the average salary is higher than the overall average salary.
+
+
+
+26. Show job roles where the minimum salary is greater than the maximum salary of another job role in the same table.
+
+
+
+27. Display managers who manage employees across more than one department.
+
+
+
+28. Show departments where the highest-paid employee earns more than twice the department’s average salary.
+
+
+
+29. Display job roles where exactly two employees share the same job role.
+
+
+
+30. Show departments where the sum of salaries for employees hired after 2005 exceeds 50000.
+
+
+
+31. Show departments where the number of employees with salary above 8000 is greater than the number with salary below 3000.
+
+
+
+32. Display job roles where the average salary excluding commissioned employees is higher than including them.
+
+
+
+33. Show managers whose team has at least one employee earning the department’s minimum salary.
+
+
+
+34. Display departments where removing the lowest salary employee would increase the department’s average salary.
+
+
+
+35. Show job roles where the maximum salary equals the department maximum salary.
+
+
+
+36. Display departments where all employees earn more than 4000.
+
+
+
+37. Show job roles where no employee earns the department’s maximum salary.
+
+
+
+38. Display managers whose team salary total is higher than at least two other managers.
+
+
+
+39. Show departments where exactly one employee earns the department’s maximum salary.
+
+
+
+40. Display job roles where the average salary is lower than the company-wide minimum salary.
+
+
+
+41. Show departments where the difference between average salary and minimum salary is greater than 3000.
+
+
+
+42. Display managers who manage employees with salaries both above and below the overall average.
+
+
+
+43. Show job roles where the total salary contribution exceeds 10% of the company’s total salary.
+
+
+
+44. Display departments where the number of distinct job roles is greater than the number of managers.
+
+
+
+45. Show job roles where the lowest-paid employee earns more than the highest-paid employee of another job role.
+
+
+
+46. Display departments where the average salary of commissioned employees is lower than non-commissioned employees.
+
+
+
+47. Show managers whose team contains the overall highest-paid employee.
+
+
+
+48. Display job roles where every employee earns the same salary.
+
+
+
+49. Show departments where the average salary ranks in the top 3 among all departments.
+
+
+
+50. Display managers whose team’s salary range is the largest in the company.

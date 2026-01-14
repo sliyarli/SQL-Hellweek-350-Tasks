@@ -1,0 +1,356 @@
+Day 2: Advanced Logic & Filtering (AND,
+OR, NOT, NULLs)
+-------------------------------------------------------
+
+1. List employees whose salary is greater than 4000 and department_id is 50 or 60.
+
+SELECT *
+FROM hr.employees 
+WHERE salary > 4000 AND department_id IN (50, 60);
+
+2. Show employees hired between 2018 and 2020 and with commission_pct IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE hire_date BETWEEN '2018-01-01' AND '2020-12-31' AND commission_pct IS NULL;
+
+3. Display distinct job_ids for employees with salary below 3000 or above 9000.
+
+SELECT DISTINCT job_id 
+FROM hr.employees 
+WHERE salary < 3000
+OR salary > 9000;
+
+4. Find employees in department 90 or 100 with salary not between 5000 and 8000.
+
+SELECT *
+FROM hr.employees 
+WHERE department_id IN (90, 100) AND salary NOT BETWEEN 5000 AND 8000;
+
+5. List employees whose manager_id IS NULL and salary greater than 6000.
+
+SELECT *
+FROM hr.employees 
+WHERE manager_id IS NULL AND salary > 6000;
+
+6. Show employees with department_id NOT IN (10, 20) and commission_pct IS NOT NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE department_id NOT IN (10, 20) AND commission_pct IS NOT NULL;
+
+7. Display employees hired between 2015 and 2017 or salary greater than 7000 and department_id is 80.
+
+SELECT *
+FROM hr.employees 
+WHERE (hire_date BETWEEN '2015-01-01' AND '2017-12-31') 
+  
+OR (salary > 7000 AND department_id = 80);
+
+8. List employees with salary + 500 greater than 6500 and commission_pct IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE (salary + 500) > 6500 AND commission_pct IS NULL;
+
+9. Show employees in department 30, 40, or 50 and salary between 4000 and 6000.
+
+SELECT *
+FROM hr.employees 
+WHERE department_id IN (30, 40, 50) AND salary BETWEEN 4000 AND 6000;
+
+10. Find employees whose salary is less than 3500 or manager_id IS NULL and department_id is 60.
+
+SELECT *
+FROM hr.employees 
+WHERE salary < 3500
+OR (manager_id IS NULL AND department_id = 60);
+
+11. Display employees with department_id = 100 or department_id = 110 and commission_pct IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE department_id IN (100, 110) AND commission_pct IS NULL;
+
+12. List employees hired between 2019 and 2021 and salary not between 3000 and 5000.
+
+SELECT *
+FROM hr.employees 
+WHERE (hire_date BETWEEN '2019-01-01' AND '2021-12-31') 
+  AND salary NOT BETWEEN 3000 AND 5000;
+
+13. Show employees with salary greater than 8000 and department_id NOT IN (90, 100).
+
+SELECT *
+FROM hr.employees 
+WHERE salary > 8000 AND department_id NOT IN (90, 100);
+
+14. Find employees whose commission_pct IS NOT NULL and salary < 4000 or department_id = 50.
+
+SELECT *
+FROM hr.employees 
+WHERE (commission_pct IS NOT NULL AND salary < 4000)
+OR department_id = 50;
+
+15. Display distinct department_ids where salary is between 2000 and 7000.
+
+SELECT DISTINCT department_id 
+FROM hr.employees 
+WHERE salary BETWEEN 2000 AND 7000;
+
+16. List employees with salary > 5000 and department_id = 60 or department_id = 70 and commission_pct IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE salary > 5000 
+  AND (department_id = 60
+OR (department_id = 70 AND commission_pct IS NULL));
+
+17. Show employees whose salary is between 3000 and 6000 and manager_id IS NOT NULL or department_id = 90.
+
+SELECT *
+FROM hr.employees 
+WHERE (salary BETWEEN 3000 AND 6000 AND manager_id IS NOT NULL) 
+  
+OR department_id = 90;
+
+18. Find employees in department 80 or 90 with salary < 4000 and commission_pct IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE department_id IN (80, 90) AND salary < 4000 AND commission_pct IS NULL;
+
+19. Display employees hired between 2016 and 2018 or hired between 2020 and 2022 and salary > 4500.
+
+SELECT *
+FROM hr.employees 
+WHERE (hire_date BETWEEN '2016-01-01' AND '2018-12-31') 
+  
+OR (hire_date BETWEEN '2020-01-01' AND '2022-12-31' AND salary > 4500);
+
+20. List employees with department_id NOT IN (20, 30) and salary between 3500 and 5500 or commission_pct IS NOT NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE department_id NOT IN (20, 30) 
+  AND ((salary BETWEEN 3500 AND 5500)
+OR commission_pct IS NOT NULL);
+
+21. Show employees whose salary + 1000 is greater than 7000 and department_id = 50 or 60.
+
+SELECT *
+FROM hr.employees 
+WHERE (salary + 1000 > 7000) AND department_id IN (50, 60);
+
+22. Find employees with manager_id IS NULL or department_id = 100 and salary < 6000.
+
+SELECT *
+FROM hr.employees 
+WHERE manager_id IS NULL
+OR (department_id = 100 AND salary < 6000);
+
+23. Display employees with salary not between 4000 and 9000 and commission_pct IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE salary NOT BETWEEN 4000 AND 9000 AND commission_pct IS NULL;
+
+24. List employees in department 40, 50, or 60 and salary > 5000 or hired before 2017.
+
+SELECT *
+FROM hr.employees 
+WHERE department_id IN (40, 50, 60) 
+  AND (salary > 5000
+OR hire_date < '2017-01-01');
+
+25. Show employees with department_id = 30 and salary < 4000 or department_id = 80 and salary > 7000.
+
+SELECT *
+FROM hr.employees 
+WHERE (department_id = 30 AND salary < 4000) 
+  
+OR (department_id = 80 AND salary > 7000);
+
+26. Find employees whose commission_pct IS NOT NULL and salary between 3000 and 6000 or manager_id IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE (commission_pct IS NOT NULL AND salary BETWEEN 3000 AND 6000) 
+  
+OR manager_id IS NULL;
+
+27. Display employees hired between 2018 and 2020 and department_id NOT IN (50, 60) or salary > 8000.
+
+SELECT *
+FROM hr.employees 
+WHERE (hire_date BETWEEN '2018-01-01' AND '2020-12-31' AND department_id NOT IN (50, 60)) 
+  
+OR salary > 8000;
+
+28. List employees with salary < 4500 and department_id = 70 or department_id = 90 and commission_pct IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE (salary < 4500 AND department_id = 70) 
+  
+OR (department_id = 90 AND commission_pct IS NULL);
+
+29. Show employees whose salary is greater than 6000 and not between 7000 and 9000 for department 80.
+
+SELECT *
+FROM hr.employees 
+WHERE department_id = 80 AND salary > 6000 AND salary NOT BETWEEN 7000 AND 9000;
+
+30. Find employees with department_id IN (10, 20, 30) and manager_id IS NOT NULL or salary > 5000.
+
+SELECT *
+FROM hr.employees 
+WHERE department_id IN (10, 20, 30) AND (manager_id IS NOT NULL
+OR salary > 5000);
+
+31. Display employees with salary between 2500 and 3500 or salary between 7500 and 8500 and commission_pct IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE (salary BETWEEN 2500 AND 3500) 
+  
+OR (salary BETWEEN 7500 AND 8500 AND commission_pct IS NULL);
+
+32. List employees whose department_id = 60 and salary > 4000 or hired after 2020 and commission_pct IS NOT NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE (department_id = 60 AND salary > 4000) 
+  
+OR (hire_date > '2020-12-31' AND commission_pct IS NOT NULL);
+
+33. Show employees with manager_id IS NULL and department_id NOT IN (90, 100) or salary < 3000.
+
+SELECT *
+FROM hr.employees 
+WHERE (manager_id IS NULL AND department_id NOT IN (90, 100))
+OR salary < 3000;
+
+34. Find employees whose salary + 2000 is between 7000 and 10000 and commission_pct IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE (salary + 2000 BETWEEN 7000 AND 10000) AND commission_pct IS NULL;
+
+35. Display employees hired between 2015 and 2019 and salary > 5000 or department_id = 110.
+
+SELECT *
+FROM hr.employees 
+WHERE (hire_date BETWEEN '2015-01-01' AND '2019-12-31' AND salary > 5000) 
+  
+OR department_id = 110;
+
+36. List employees with salary > 6000 and department_id = 80 or department_id = 80 and commission_pct IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE department_id = 80 AND (salary > 6000
+OR commission_pct IS NULL);
+
+37. Show employees whose commission_pct IS NULL and salary < 4000 or salary > 9000 and department_id = 50.
+
+SELECT *
+FROM hr.employees 
+WHERE (commission_pct IS NULL AND salary < 4000) 
+  
+OR (salary > 9000 AND department_id = 50);
+
+38. Find employees with department_id NOT IN (10, 20, 30) and salary < 5000 or manager_id IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE (department_id NOT IN (10, 20, 30) AND salary < 5000)
+OR manager_id IS NULL;
+
+39. Display employees hired between 2017 and 2019 or department_id = 60 and salary between 4500 and 6500.
+
+SELECT *
+FROM hr.employees 
+WHERE (hire_date BETWEEN '2017-01-01' AND '2019-12-31') 
+  
+OR (department_id = 60 AND salary BETWEEN 4500 AND 6500);
+
+40. List employees with salary between 4000 and 6000 and department_id = 70 or 80 and commission_pct IS NOT NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE salary BETWEEN 4000 AND 6000 
+  AND department_id IN (70, 80) 
+  AND commission_pct IS NOT NULL;
+
+41. Show employees with department_id = 90 or department_id = 100 and salary < 5000 and commission_pct IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE department_id IN (90, 100) AND salary < 5000 AND commission_pct IS NULL;
+
+42. Find employees whose salary is not between 3000 and 7000 and department_id IN (50, 60) or manager_id IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE (salary NOT BETWEEN 3000 AND 7000 AND department_id IN (50, 60)) 
+  
+OR manager_id IS NULL;
+
+43. Display employees with commission_pct IS NOT NULL and salary > 4000 or department_id = 30 and salary < 3000.
+
+SELECT *
+FROM hr.employees 
+WHERE (commission_pct IS NOT NULL AND salary > 4000) 
+  
+OR (department_id = 30 AND salary < 3000);
+
+44. List employees hired between 2016 and 2018 and department_id = 80 or hired after 2020 and salary > 6000.
+
+SELECT *
+FROM hr.employees 
+WHERE (hire_date BETWEEN '2016-01-01' AND '2018-12-31' AND department_id = 80) 
+  
+OR (hire_date > '2020-12-31' AND salary > 6000);
+
+45. Show employees with department_id NOT IN (40, 50) and salary > 5500 or commission_pct IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE (department_id NOT IN (40, 50) AND salary > 5500)
+OR commission_pct IS NULL;
+
+46. Find employees whose salary + 500 < 4500 and department_id = 20 or department_id = 20 and manager_id IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE salary + 500 < 4500 AND department_id = 20;
+
+47. Display employees with salary > 7000 or salary < 3000 and department_id = 60 and commission_pct IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE (salary > 7000
+OR salary < 3000) AND department_id = 60 AND commission_pct IS NULL;
+
+48. List employees with department_id = 80 and salary between 5000 and 7000 or department_id = 80 and salary > 9000.
+
+SELECT *
+FROM hr.employees 
+WHERE department_id = 80 AND ((salary BETWEEN 5000 AND 7000)
+OR salary > 9000);
+
+49. Show employees with manager_id IS NULL or commission_pct IS NOT NULL and salary between 3500 and 6500.
+
+SELECT *
+FROM hr.employees 
+WHERE (manager_id IS NULL
+OR commission_pct IS NOT NULL) 
+  AND salary BETWEEN 3500 AND 6500;
+
+50. Find employees whose department_id IN (90, 100) and salary < 6000 or salary > 10000 and commission_pct IS NULL.
+
+SELECT *
+FROM hr.employees 
+WHERE department_id IN (90, 100) AND (salary < 6000
+OR salary > 10000) AND commission_pct IS NULL;

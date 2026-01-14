@@ -1,0 +1,200 @@
+Day 6: DATA CLEANING & DATE HANDLING (Oracle/ANSI SQL)
+------------------------------------------------------
+
+1. List all employees whose commission is missing and show their salary using a safe fallback for missing commission values.
+
+
+
+2. Count employees per department, including those with no department assigned.
+
+
+
+3. Find employees hired in the current year, ensuring NULL hire dates do not break the filter.
+
+
+
+4. Show departments where the manager is missing, ordered by department name.
+
+
+
+5. Count how many employees have no manager assigned.
+
+
+
+6. List employees with NULL department or NULL job assignment.
+
+
+
+7. Show average salary per department, treating missing salaries safely.
+
+
+
+8. Find employees hired between two calendar years using year extraction, ignoring NULL hire dates.
+
+
+
+9. Count employees per job where commission is NULL.
+
+
+
+10. List locations where state or province information is missing.
+
+
+
+11. Show employees whose hire date month equals the current month.
+
+
+
+12. Count employees hired in each year, excluding invalid or missing hire dates.
+
+
+
+13. List employees ordered by hire date, placing NULL hire dates last using filtering logic.
+
+
+
+14. Find departments with zero employees due to missing department assignments.
+
+
+
+15. Count how many employees have both NULL commission and NULL manager.
+
+
+
+16. Count employees hired per month for the current year.
+
+
+
+17. Show average salary by hire year.
+
+
+
+18. Find departments where the earliest hire date is after a given year.
+
+
+
+19. Count employees hired in the last 5 years using date arithmetic.
+
+
+
+20. Show number of hires per quarter using date truncation.
+
+
+
+21. Find jobs where the average employee tenure exceeds a given number of years.
+
+
+
+22. Count employees whose hire date is older than their earliest job history start date.
+
+
+
+23. Show departments with employees hired in multiple different years.
+
+
+
+24. Find the maximum and minimum hire dates per department.
+
+
+
+25. Count employees per department hired in the same month across different years.
+
+
+
+26. Show employees whose age in the company exceeds the department average.
+
+
+
+27. Count job history records that have NULL end dates per job.
+
+
+
+28. Find employees who changed jobs within the same calendar year.
+
+
+
+29. Show departments where the average tenure is below the company average.
+
+
+
+30. Count employees hired before the company’s overall average hire date.
+
+
+
+31. Find years where hiring volume was below the overall yearly average.
+
+
+
+32. Show employees whose hire year matches any year in job history start dates.
+
+
+
+33. Count employees per department hired in the first half of the year.
+
+
+
+34. Find departments where all employees were hired after a specific year.
+
+
+
+35. Show monthly hire counts ordered from highest to lowest.
+
+
+
+36. Find employees whose hire date is NULL but have job history records.
+
+
+
+37. Count employees whose total time in job history exceeds their time since hire.
+
+
+
+38. Show departments where NULL hire dates cause undercounting if not handled correctly.
+
+
+
+39. Find employees hired on the same date as at least one other employee.
+
+
+
+40. Count employees per year where missing hire dates would distort totals if not filtered.
+
+
+
+41. Find jobs where all associated employees have NULL commission values.
+
+
+
+42. Show departments where the latest hire date is earlier than the earliest job history start date.
+
+
+
+43. Count employees whose hire month equals the most common hire month.
+
+
+
+44. Find years where NULL hire dates would incorrectly inflate averages if included.
+
+
+
+45. Show employees whose tenure calculation breaks unless NULL end dates are handled safely.
+
+
+
+46. Count departments with mixed NULL and non-NULL manager assignments.
+
+
+
+47. Find employees whose job history spans multiple years but hire date is missing.
+
+
+
+48. Show years where hiring appears zero due to careless date filtering.
+
+
+
+49. Count employees whose tenure is above average when NULL dates are excluded correctly.
+
+
+
+50. Find departments where incorrect NULL handling would change the reported earliest hire date.

@@ -1,0 +1,200 @@
+Day 7: WINDOW FUNCTIONS (ROW_NUMBER, RANK, DENSE_RANK)
+------------------------------------------------------
+
+1. Assign a sequential number to employees ordered by salary from highest to lowest across the entire company.
+
+
+
+2. Rank employees by hire date from earliest to latest without skipping ranks for ties.
+
+
+
+3. Generate a dense ranking of employees based on salary from lowest to highest.
+
+
+
+4. Number employees in alphabetical order by last name.
+
+
+
+5. Rank employees by salary where employees with the same salary share the same rank and gaps are allowed.
+
+
+
+6. Assign a row number to each employee ordered by employee_id descending.
+
+
+
+7. Rank employees by salary but ensure ties do not create gaps in ranking.
+
+
+
+8. Show employees with their rank based on hire date, newest employees first.
+
+
+
+9. Generate a running count of employees ordered by hire date.
+
+
+
+10. Rank employees by salary using dense ranking logic only.
+
+
+
+11. Assign a row number based on salary order, breaking ties by employee_id.
+
+
+
+12. Rank employees by commission_pct, treating higher commission as better rank.
+
+
+
+13. Number employees ordered by first name and then last name.
+
+
+
+14. Rank employees by salary in ascending order using classic ranking.
+
+
+
+15. Produce a sequential index for employees ordered by job_id alphabetically.
+
+
+
+16. Rank employees by salary within each department.
+
+
+
+17. Assign a row number to employees within each department ordered by hire date.
+
+
+
+18. Generate dense ranks of employees by salary inside each job role.
+
+
+
+19. Rank employees by salary within each department, highest paid first.
+
+
+
+20. Number employees within each job_id ordered by employee_id.
+
+
+
+21. Rank employees by hire date inside each department from newest to oldest.
+
+
+
+22. Generate a dense rank of salaries per department.
+
+
+
+23. Assign row numbers to employees within departments ordered alphabetically by last name.
+
+
+
+24. Rank employees by salary within each job, allowing rank gaps.
+
+
+
+25. Count employees cumulatively within each department ordered by hire date.
+
+
+
+26. Rank employees by salary inside each department, breaking ties by hire date.
+
+
+
+27. Assign a row number to employees per job_id ordered by salary descending.
+
+
+
+28. Rank employees by salary within departments using dense ranking logic.
+
+
+
+29. Number employees within each department ordered by employee_id descending.
+
+
+
+30. Rank employees by hire date inside each job role.
+
+
+
+31. Compute a running total of employees per department ordered by hire date.
+
+
+
+32. Rank employees by salary within each department starting from lowest paid.
+
+
+
+33. Assign row numbers to employees per job ordered by last name.
+
+
+
+34. Rank employees by salary inside departments, ensuring same salaries share rank.
+
+
+
+35. Generate dense ranks of hire dates within each department.
+
+
+
+36. Identify the top 3 highest-paid employees within each department using ranking logic.
+
+
+
+37. Find employees who are the lowest-paid within their department based on rank.
+
+
+
+38. Detect duplicate salaries within each department by ranking employees with the same salary.
+
+
+
+39. Identify the second-highest-paid employee in each job role.
+
+
+
+40. Find employees who were hired earliest within their department using ranking.
+
+
+
+41. Detect departments where multiple employees share the same salary rank.
+
+
+
+42. Identify employees whose salary rank within their department is greater than 5.
+
+
+
+43. Find employees who are tied for highest salary in their department.
+
+
+
+44. Identify the top 2 most recently hired employees per job role.
+
+
+
+45. Detect employees who are exactly the median-ranked salary within their department.
+
+
+
+46. Find employees whose hire date rank within department is 1.
+
+
+
+47. Identify departments where at least three employees share the same salary rank.
+
+
+
+48. Find employees who are ranked last by salary within their job role.
+
+
+
+49. Identify employees whose dense rank by salary within department equals 2.
+
+
+
+50. Detect employees who have the same rank and salary within their department when ordered by salary descending.

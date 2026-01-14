@@ -1,0 +1,200 @@
+Day 5: ADVANCED SQL LOGIC (Subqueries, Nested Logic & Traps)
+------------------------------------------------------------
+
+1. Find all employees whose salary is greater than the average salary of all employees.
+
+
+
+2. List the first and last names of employees who earn less than the highest salary in the company.
+
+
+
+3. Identify employees whose salary is equal to the minimum salary in their department.
+
+
+
+4. Retrieve employee IDs of those whose commission_pct is higher than the company-wide average commission_pct.
+
+
+
+5. Show first and last names of employees whose salary matches the maximum salary in their job_id.
+
+
+
+6. List departments where the average employee salary exceeds the company average salary.
+
+
+
+7. Find employees whose salary is less than the average salary of employees in department 50.
+
+
+
+8. Identify employees whose hire_date is after the latest hire_date in department 90.
+
+
+
+9. Retrieve job_ids where the maximum salary is higher than the overall average salary.
+
+
+
+10. List employees whose salary is not equal to the minimum salary of department 80.
+
+
+
+11. Find employees whose salary is between the minimum and maximum salaries of their department.
+
+
+
+12. Retrieve first and last names of employees whose manager_id matches the employee_id of the employee with the highest salary.
+
+
+
+13. Show employees in departments where the total salary exceeds 100,000.
+
+
+
+14. Find jobs where the average salary is below the average salary of all jobs.
+
+
+
+15. Identify employees whose department_id matches a department with fewer than 5 employees.
+
+
+
+16. List employees whose department_id is in departments with a total salary greater than 500,000.
+
+
+
+17. Find employees who work in departments where at least one employee earns more than 15,000.
+
+
+
+18. Retrieve first and last names of employees whose job_id exists in jobs with maximum salary above 12,000.
+
+
+
+19. Show employees whose salary is in the top three salaries of the company.
+
+
+
+20. List employees whose commission_pct is in the list of all non-null commission_pct values.
+
+
+
+21. Find employees whose job_id exists in jobs with minimum salary less than 5,000.
+
+
+
+22. Retrieve employees in departments that have more than 10 employees.
+
+
+
+23. Identify employees whose salary is in the list of salaries from department 60.
+
+
+
+24. Show employees whose salary is not in the list of salaries for department 90.
+
+
+
+25. List employees whose department_id exists in departments located in location_id 1400.
+
+
+
+26. Find employees whose job_id exists in jobs where maximum salary exceeds 12,000 and minimum salary exceeds 5,000.
+
+
+
+27. Retrieve employees whose department_id is in the list of departments with average salary above 7,000.
+
+
+
+28. Show employees whose department_id exists in departments where total salaries are below 200,000.
+
+
+
+29. List employees whose manager_id exists in employees with salary above 10,000.
+
+
+
+30. Identify employees whose salary is in the list of salaries for jobs with more than 5 employees.
+
+
+
+31. Find employees whose salary exceeds the average salary of their department but is less than the overall average.
+
+
+
+32. Retrieve employees whose department_id exists in departments with maximum salary greater than 15,000.
+
+
+
+33. List employees whose job_id exists in jobs with salary range between 4,000 and 10,000.
+
+
+
+34. Show employees whose salary is equal to the average salary of their job_id.
+
+
+
+35. Find employees whose department_id exists in departments with fewer employees than the company average.
+
+
+
+36. List employees whose salary is higher than all salaries in department 50.
+
+
+
+37. Find employees whose salary is lower than any salary in department 80.
+
+
+
+38. Show employees whose salary is higher than the average salary of their department but lower than the highest salary in the company.
+
+
+
+39. Identify employees whose salary is greater than the sum of salaries in department 90 divided by 10.
+
+
+
+40. Retrieve employees whose salary is not the minimum in their department but less than the average of all salaries.
+
+
+
+41. List employees whose salary exceeds the salary of their manager.
+
+
+
+42. Find departments where the total salary is less than the total salary of department 60.
+
+
+
+43. Show employees whose salary equals the maximum salary among employees hired after 2005-01-01.
+
+
+
+44. Identify employees whose salary is higher than the average salary of employees with the same job_id but lower than the maximum in the company.
+
+
+
+45. Retrieve employees whose salary is less than the maximum salary of employees in a different department.
+
+
+
+46. List employees whose salary is not in the list of salaries for employees hired before 2000.
+
+
+
+47. Find employees whose salary is greater than all salaries in department 70 but less than the average salary of department 50.
+
+
+
+48. Show employees whose department has a higher total salary than any department in location 1700.
+
+
+
+49. Identify employees whose salary is greater than the average salary of their job_id and whose department has more than 5 employees.
+
+
+
+50. Retrieve employees whose salary is lower than the highest salary in their department but higher than the average salary across all departments.

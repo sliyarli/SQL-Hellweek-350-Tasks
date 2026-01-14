@@ -1,0 +1,352 @@
+Day 7: WINDOW FUNCTIONS (ROW_NUMBER, RANK, DENSE_RANK)
+------------------------------------------------------
+
+1. Assign a sequential number to employees ordered by salary from highest to lowest across the entire company.
+
+SELECT first_name, last_name, salary,
+       ROW_NUMBER() OVER (ORDER BY salary DESC) AS row_num
+FROM hr.employees;
+
+2. Rank employees by hire date from earliest to latest without skipping ranks for ties.
+
+SELECT first_name, hire_date,
+       DENSE_RANK() OVER (ORDER BY hire_date ASC) AS hire_rank
+FROM hr.employees;
+
+3. Generate a dense ranking of employees based on salary from lowest to highest.
+
+SELECT first_name, salary,
+       DENSE_RANK() OVER (ORDER BY salary ASC) AS salary_dense_rank
+FROM hr.employees;
+
+4. Number employees in alphabetical order by last name.
+
+SELECT first_name, last_name,
+       ROW_NUMBER() OVER (ORDER BY last_name ASC) AS alpha_num
+FROM hr.employees;
+
+5. Rank employees by salary where employees with the same salary share the same rank and gaps are allowed.
+
+SELECT first_name, salary,
+       RANK() OVER (ORDER BY salary DESC) AS salary_rank
+FROM hr.employees;
+
+6. Assign a row number to each employee ordered by employee_id descending.
+
+SELECT employee_id, first_name,
+       ROW_NUMBER() OVER (ORDER BY employee_id DESC) AS id_row_num
+FROM hr.employees;
+
+7. Rank employees by salary but ensure ties do not create gaps in ranking.
+
+SELECT first_name, salary,
+       DENSE_RANK() OVER (ORDER BY salary DESC) AS salary_no_gaps
+FROM hr.employees;
+
+8. Show employees with their rank based on hire date, newest employees first.
+
+SELECT first_name, hire_date,
+       RANK() OVER (ORDER BY hire_date DESC) AS hire_rank
+FROM hr.employees;
+
+9. Generate a running count of employees ordered by hire date.
+
+SELECT first_name, hire_date,
+       COUNT(*) OVER (ORDER BY hire_date ASC) AS running_count
+FROM hr.employees;
+
+10. Rank employees by salary using dense ranking logic only.
+
+SELECT first_name, salary,
+       DENSE_RANK() OVER (ORDER BY salary DESC) AS drank
+FROM hr.employees;
+
+11. Assign a row number based on salary order, breaking ties by employee_id.
+
+SELECT first_name, salary, employee_id,
+       ROW_NUMBER() OVER (ORDER BY salary DESC, employee_id ASC) AS row_num
+FROM hr.employees;
+
+12. Rank employees by commission_pct, treating higher commission as better rank.
+
+SELECT first_name, commission_pct,
+       RANK() OVER (ORDER BY commission_pct DESC NULLS LAST) AS comm_rank
+FROM hr.employees;
+
+13. Number employees ordered by first name and then last name.
+
+SELECT first_name, last_name,
+       ROW_NUMBER() OVER (ORDER BY first_name ASC, last_name ASC) AS name_num
+FROM hr.employees;
+
+14. Rank employees by salary in ascending order using classic ranking.
+
+SELECT first_name, salary,
+       RANK() OVER (ORDER BY salary ASC) AS salary_asc_rank
+FROM hr.employees;
+
+15. Produce a sequential index for employees ordered by job_id alphabetically.
+
+SELECT first_name, job_id,
+       ROW_NUMBER() OVER (ORDER BY job_id ASC) AS job_idx
+FROM hr.employees;
+
+16. Rank employees by salary within each department.
+
+SELECT department_id, first_name, salary,
+       RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS dept_salary_rank
+FROM hr.employees;
+
+17. Assign a row number to employees within each department ordered by hire date.
+
+SELECT department_id, first_name, hire_date,
+       ROW_NUMBER() OVER (PARTITION BY department_id ORDER BY hire_date ASC) AS dept_hire_row
+FROM hr.employees;
+
+18. Generate dense ranks of employees by salary inside each job role.
+
+SELECT job_id, first_name, salary,
+       DENSE_RANK() OVER (PARTITION BY job_id ORDER BY salary DESC) AS job_salary_rank
+FROM hr.employees;
+
+19. Rank employees by salary within each department, highest paid first.
+
+SELECT department_id, first_name, salary,
+       RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS dept_rank
+FROM hr.employees;
+
+20. Number employees within each job_id ordered by employee_id.
+
+SELECT job_id, employee_id, first_name,
+       ROW_NUMBER() OVER (PARTITION BY job_id ORDER BY employee_id ASC) AS job_emp_num
+FROM hr.employees;
+
+21. Rank employees by hire date inside each department from newest to oldest.
+
+SELECT department_id, first_name, hire_date,
+       RANK() OVER (PARTITION BY department_id ORDER BY hire_date DESC) AS recent_hire_rank
+FROM hr.employees;
+
+22. Generate a dense rank of salaries per department.
+
+SELECT department_id, salary,
+       DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS salary_drank
+FROM hr.employees;
+
+23. Assign row numbers to employees within departments ordered alphabetically by last name.
+
+SELECT department_id, last_name,
+       ROW_NUMBER() OVER (PARTITION BY department_id ORDER BY last_name ASC) AS alpha_row
+FROM hr.employees;
+
+24. Rank employees by salary within each job, allowing rank gaps.
+
+SELECT job_id, first_name, salary,
+       RANK() OVER (PARTITION BY job_id ORDER BY salary DESC) AS job_rank
+FROM hr.employees;
+
+25. Count employees cumulatively within each department ordered by hire date.
+
+SELECT department_id, hire_date, first_name,
+       COUNT(*) OVER (PARTITION BY department_id ORDER BY hire_date ASC) AS cumulative_count
+FROM hr.employees;
+
+26. Rank employees by salary inside each department, breaking ties by hire date.
+
+SELECT department_id, salary, hire_date,
+       RANK() OVER (PARTITION BY department_id ORDER BY salary DESC, hire_date ASC) AS tied_rank
+FROM hr.employees;
+
+27. Assign a row number to employees per job_id ordered by salary descending.
+
+SELECT job_id, salary,
+       ROW_NUMBER() OVER (PARTITION BY job_id ORDER BY salary DESC) AS job_row
+FROM hr.employees;
+
+28. Rank employees by salary within departments using dense ranking logic.
+
+SELECT department_id, salary,
+       DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS dept_drank
+FROM hr.employees;
+
+29. Number employees within each department ordered by employee_id descending.
+
+SELECT department_id, employee_id,
+       ROW_NUMBER() OVER (PARTITION BY department_id ORDER BY employee_id DESC) AS dept_emp_id_row
+FROM hr.employees;
+
+30. Rank employees by hire date inside each job role.
+
+SELECT job_id, hire_date,
+       RANK() OVER (PARTITION BY job_id ORDER BY hire_date ASC) AS job_hire_rank
+FROM hr.employees;
+
+31. Compute a running total of employees per department ordered by hire date.
+
+SELECT department_id, hire_date,
+       COUNT(*) OVER (PARTITION BY department_id ORDER BY hire_date ASC) AS running_total
+FROM hr.employees;
+
+32. Rank employees by salary within each department starting from lowest paid.
+
+SELECT department_id, salary,
+       RANK() OVER (PARTITION BY department_id ORDER BY salary ASC) AS lowest_paid_rank
+FROM hr.employees;
+
+33. Assign row numbers to employees per job ordered by last name.
+
+SELECT job_id, last_name,
+       ROW_NUMBER() OVER (PARTITION BY job_id ORDER BY last_name ASC) AS job_name_row
+FROM hr.employees;
+
+34. Rank employees by salary inside departments, ensuring same salaries share rank.
+
+SELECT department_id, salary,
+       RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS shared_rank
+FROM hr.employees;
+
+35. Generate dense ranks of hire dates within each department.
+
+SELECT department_id, hire_date,
+       DENSE_RANK() OVER (PARTITION BY department_id ORDER BY hire_date ASC) AS hire_drank
+FROM hr.employees;
+
+/* NOTE: Window functions cannot be in WHERE clause directly. Subqueries are used below. */
+
+36. Identify the top 3 highest-paid employees within each department using ranking logic.
+
+SELECT * FROM (
+    SELECT first_name, department_id, salary,
+           RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rnk
+    FROM hr.employees
+) t
+WHERE rnk <= 3;
+
+37. Find employees who are the lowest-paid within their department based on rank.
+
+SELECT * FROM (
+    SELECT first_name, department_id, salary,
+           RANK() OVER (PARTITION BY department_id ORDER BY salary ASC) AS rnk
+    FROM hr.employees
+) t
+WHERE rnk = 1;
+
+38. Detect duplicate salaries within each department by ranking employees with the same salary.
+
+SELECT * FROM (
+    SELECT first_name, department_id, salary,
+           COUNT(*) OVER (PARTITION BY department_id, salary) AS salary_count
+    FROM hr.employees
+) t
+WHERE salary_count > 1;
+
+39. Identify the second-highest-paid employee in each job role.
+
+SELECT * FROM (
+    SELECT first_name, job_id, salary,
+           DENSE_RANK() OVER (PARTITION BY job_id ORDER BY salary DESC) AS rnk
+    FROM hr.employees
+) t
+WHERE rnk = 2;
+
+40. Find employees who were hired earliest within their department using ranking.
+
+SELECT * FROM (
+    SELECT first_name, department_id, hire_date,
+           RANK() OVER (PARTITION BY department_id ORDER BY hire_date ASC) AS rnk
+    FROM hr.employees
+) t
+WHERE rnk = 1;
+
+41. Detect departments where multiple employees share the same salary rank.
+
+SELECT DISTINCT department_id FROM (
+    SELECT department_id, salary,
+           COUNT(*) OVER (PARTITION BY department_id, salary) AS cnt
+    FROM hr.employees
+) t
+WHERE cnt > 1;
+
+42. Identify employees whose salary rank within their department is greater than 5.
+
+SELECT * FROM (
+    SELECT first_name, department_id, salary,
+           RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rnk
+    FROM hr.employees
+) t
+WHERE rnk > 5;
+
+43. Find employees who are tied for highest salary in their department.
+
+SELECT * FROM (
+    SELECT first_name, department_id, salary,
+           RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rnk,
+           COUNT(*) OVER (PARTITION BY department_id, salary) AS ties
+    FROM hr.employees
+) t
+WHERE rnk = 1 AND ties > 1;
+
+44. Identify the top 2 most recently hired employees per job role.
+
+SELECT * FROM (
+    SELECT first_name, job_id, hire_date,
+           RANK() OVER (PARTITION BY job_id ORDER BY hire_date DESC) AS rnk
+    FROM hr.employees
+) t
+WHERE rnk <= 2;
+
+45. Detect employees who are exactly the median-ranked salary within their department.
+
+/* Approximation for median using Row Number and Count */
+SELECT * FROM (
+    SELECT first_name, department_id, salary,
+           ROW_NUMBER() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rn,
+           COUNT(*) OVER (PARTITION BY department_id) AS total_count
+    FROM hr.employees
+) t
+WHERE rn = CEIL(total_count / 2.0);
+
+46. Find employees whose hire date rank within department is 1.
+
+SELECT * FROM (
+    SELECT first_name, department_id, hire_date,
+           RANK() OVER (PARTITION BY department_id ORDER BY hire_date ASC) AS rnk
+    FROM hr.employees
+) t
+WHERE rnk = 1;
+
+47. Identify departments where at least three employees share the same salary rank.
+
+SELECT DISTINCT department_id FROM (
+    SELECT department_id, salary,
+           COUNT(*) OVER (PARTITION BY department_id, salary) AS tie_count
+    FROM hr.employees
+) t
+WHERE tie_count >= 3;
+
+48. Find employees who are ranked last by salary within their job role.
+
+SELECT * FROM (
+    SELECT first_name, job_id, salary,
+           RANK() OVER (PARTITION BY job_id ORDER BY salary ASC) AS rnk
+    FROM hr.employees
+) t
+WHERE rnk = 1;
+
+49. Identify employees whose dense rank by salary within department equals 2.
+
+SELECT * FROM (
+    SELECT first_name, department_id, salary,
+           DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS drnk
+    FROM hr.employees
+) t
+WHERE drnk = 2;
+
+50. Detect employees who have the same rank and salary within their department when ordered by salary descending.
+
+SELECT * FROM (
+    SELECT first_name, department_id, salary,
+           COUNT(*) OVER (PARTITION BY department_id, salary) AS salary_dups
+    FROM hr.employees
+) t
+WHERE salary_dups > 1;
